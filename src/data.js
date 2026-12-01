@@ -9,7 +9,6 @@ export const CONTATTI = {
   whatsappLabel: '+39 000 000 0000',
   email: 'ciao@prisma-studio.it',
   instagram: 'prisma.mov',
-  sitoFoto: 'https://ninnieernesto.netlify.app', // sito foto Ninni & Ernesto (segnaposto)
 }
 
 /* Formati: id usati nei filtri del portfolio e nel modulo */
