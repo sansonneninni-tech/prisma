@@ -18,6 +18,8 @@
     "build:libera": "npm run build -w sites/libera",
     "build:ispirata": "npm run build -w sites/ispirata",
     "dev:libera": "npm run dev -w sites/libera",
-    "dev:ispirata": "npm run dev -w sites/ispirata"
+    "dev:ispirata": "npm run dev -w sites/ispirata",
+    "build:ninni": "npm run build -w sites/ninni",
+    "dev:ninni": "npm run dev -w sites/ninni"
   }
 }

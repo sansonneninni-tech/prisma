@@ -1,0 +1,15 @@
+---
+/**
+ * «Shop» nell'header, blu 004e89 (audit ninni 03/11): borsa + parola. Un solo negozio (le foto di Ninni), quindi è
+ * un link diretto al catalogo, senza tendina. Sotto 375 px resta solo l'icona (area 44 × 44, nome dal testo nascosto).
+ */
+import { href, useT, type Locale } from '../lib/i18n';
+interface Props { lang: Locale; pathname: string }
+const { lang, pathname } = Astro.props;
+const t = useT(lang);
+const url = href(lang, '/ninni/');
+const qui = pathname.startsWith(url);
+---
+<a class="hd__btn hd__shop" href={url} aria-current={pathname === url ? 'page' : qui ? 'true' : undefined}
+  ><svg class="hd__borsa" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.8 7.2h12.4l-.9 10.3H4.7z" /><path d="M7.3 7.2V5.6a2.7 2.7 0 0 1 5.4 0v1.6" /></svg><span class="hd__shop-t">{t('galleria.nav.shop')}</span></a
+>

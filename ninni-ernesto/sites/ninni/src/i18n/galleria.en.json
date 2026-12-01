@@ -1,0 +1,385 @@
+{
+  "galleria": {
+    "meta": {
+      "descrizione": "Photographs by Ninni Sansonne: fine art prints and one signed, numbered limited edition."
+    },
+    "nav": {
+      "principale": "Main",
+      "home_aria": "Ninni Sansonne, home",
+      "indice": "Index",
+      "chiudi": "Close",
+      "shop": "Shop",
+      "carrello": "Cart",
+      "lingue": "Language",
+      "home": "Home",
+      "opere": "Photographs",
+      "stampe": "Prints",
+      "proposte": "Isa’s Pairings",
+      "isabella": "Ninni",
+      "altro": "More",
+      "commissione": "Commissions",
+      "prossimamente": "Coming soon",
+      "contatti": "Contact",
+      "info": "Info",
+      "carrello_pagina": "Cart",
+      "salta": "Skip to content",
+      "ninni": "Ninni",
+      "carte": "Papers and frames",
+      "chi_siamo": "About",
+      "prisma": "PRISMA"
+    },
+    "indice": {
+      "titolo": "Site index",
+      "voci": "Pages",
+      "luogo": "Italy",
+      "demo": ""
+    },
+    "footer": {
+      "luogo": "Italy",
+      "instagram": "Instagram",
+      "spedizioni": "Shipping and returns",
+      "privacy": "Privacy",
+      "note_legali": "Legal notice",
+      "demo": ""
+    },
+    "home": {
+      "acquista": "Buy",
+      "pausa": "Pause",
+      "riprendi": "Resume",
+      "atelier": "Studio",
+      "scrivimi": "Write to me",
+      "seguimi": "Follow me",
+      "indirizzo": "Italy",
+      "mazzo": "Ninni’s photographs drift across the screen. Scroll or drag, click a photo to open it.",
+      "guida": "Scroll or drag",
+      "ed_restano": "Edition of {di}, {n} left",
+      "stampa_da": "prints from {prezzo}",
+      "vai_ninni": "All photographs"
+    },
+    "opere": {
+      "descrizione": "Photographs for sale, with sizes and prices.",
+      "schede": "Limited editions or prints",
+      "originali": "Limited editions",
+      "stampe": "Prints",
+      "filtra": "Filter",
+      "filtra_n": "Filter ({n})",
+      "colore": "Color",
+      "formato": "Size",
+      "prezzo": "Price",
+      "forma": "Shape",
+      "disponibilita": "Availability",
+      "colori": {
+        "rossi": "Reds",
+        "ocra": "Warm",
+        "verdi": "Greens",
+        "blu": "Blues",
+        "neri": "Black and white",
+        "grigi": "Light"
+      },
+      "formati": {
+        "piccoli": "Small",
+        "medi": "Medium",
+        "grandi": "Large",
+        "panoramici": "Panoramic"
+      },
+      "formati_nota": {
+        "piccoli": "up to 70 cm framed",
+        "medi": "70–100 cm",
+        "grandi": "from 100 cm"
+      },
+      "prezzi": {
+        "fino-3500": "Up to {p}",
+        "3500-5000": "{a}–{b}",
+        "oltre-5000": "Over {p}"
+      },
+      "forme": {
+        "verticali": "Portrait",
+        "orizzontali": "Landscape",
+        "quadrate": "Square"
+      },
+      "solo_disponibili": "Available only",
+      "mostra": "Show {n} photographs",
+      "mostra_1": "Show 1 photograph",
+      "mostra_0": "No photographs",
+      "mostra_stampe": "Show {n} prints",
+      "mostra_stampe_1": "Show 1 print",
+      "mostra_stampe_0": "No prints",
+      "conteggio": "{n} photographs",
+      "conteggio_1": "1 photograph",
+      "conteggio_0": "No photographs",
+      "conteggio_stampe": "{n} prints",
+      "conteggio_stampe_1": "1 print",
+      "conteggio_stampe_0": "No prints",
+      "azzera": "Clear",
+      "vuoto": "No photographs with these filters.",
+      "vuoto_stampe": "No prints match these filters.",
+      "azzera_filtri": "Clear filters",
+      "togli": "Remove {nome}",
+      "stampa_da": "print from {prezzo}",
+      "chiudi": "Close"
+    },
+    "scheda": {
+      "descrizione": "{titolo}, photograph. {misure}.",
+      "acquisto": "Buy",
+      "schede": "Limited edition or print",
+      "originale": "Limited edition",
+      "stampa": "Print",
+      "dati": "About the photograph",
+      "spedizione_inclusa": "free shipping in Italy",
+      "spedizione_stampe": "shipping in Italy {prezzo}",
+      "parete": "See it on your wall",
+      "venduto": "Original sold",
+      "simile": "A similar painting, on commission",
+      "particolare": "Detail",
+      "ingrandisci": "Enlarge: {nome}",
+      "scala": "To scale, next to a person 170 cm tall",
+      "persona": "170 cm",
+      "nel_carrello_n": "In your cart: {n}",
+      "max_stampe": "Up to {n} identical prints.",
+      "demo": "demo",
+      "vicine": "More photographs",
+      "precedente": "Previous",
+      "successiva": "Next",
+      "fotografo": "Photograph by",
+      "luogo": "Place",
+      "stampa_t": "Print",
+      "stampa_v": "Pigment on archival paper, over 100 years without fading",
+      "carta": "Paper",
+      "cornice": "Frame",
+      "piu": "+ {prezzo}",
+      "spedizione_gratis_da": "free shipping in Italy over {prezzo}",
+      "lente": "Magnifier: see the paper and frame up close",
+      "serie": "The series"
+    },
+    "ar": {
+      "titolo": "On your wall",
+      "apri": "Open the camera",
+      "misura": "{misure} print, true scale",
+      "misura_cornice": "{misure} framed, true scale",
+      "ruota": "Drag the preview to turn it.",
+      "passi": "How it works",
+      "passo_1": "Point at the wall",
+      "passo_2": "Tap where to hang it",
+      "passo_3": "Done: it is at its real size.",
+      "qr_titolo": "Scan with your phone",
+      "qr_testo": "Scan it with the Camera app: this page opens on your phone. Tap “Open the camera” and point at a wall."
+    },
+    "lente": {
+      "titolo": "Details",
+      "precedente": "Previous detail",
+      "successivo": "Next detail",
+      "zoom": "Zoom in",
+      "riduci": "Zoom out",
+      "contatore": "{n} of {tot}"
+    },
+    "acquisto": {
+      "procedi": "Go to payment",
+      "originale": "Limited edition",
+      "stampa_carta": "Print",
+      "stampa_tela": "Print",
+      "quantita_di": "Quantity of {titolo}",
+      "inclusa": "Included",
+      "al_checkout": "at checkout",
+      "totale_senza": "Total before shipping",
+      "iva_una": "",
+      "venduta": "{titolo} sold out in the meantime: I removed it from your cart.",
+      "vuoto": "Your cart is empty.",
+      "paese": "Ship to",
+      "paese_scegli": "Choose a country",
+      "consegna": "Estimated delivery: {date}",
+      "dazi": "Outside the European Union, the destination country may charge duties and taxes, paid by the recipient.",
+      "email_originale": "You chose the limited edition: I sign, number and frame it before it ships.",
+      "riepilogo": "Summary",
+      "contatto": "Contact",
+      "indirizzo": "Shipping address",
+      "passi": "Steps",
+      "passo_fatto": "{nome}, done: go back to this step",
+      "demo_carta": "Fake payment. Use the card 4242 4242 4242 4242.",
+      "carta_prova": "Use the test card",
+      "termini": "Terms of sale",
+      "grazie": "Thank you",
+      "pagato_carta": "Paid with the card ending in {n}.",
+      "pagato_rate": "First installment of {importo} paid with Scalapay.",
+      "email_titolo": "The confirmation email",
+      "oggetto": "Subject",
+      "obbligatorio": "Required.",
+      "stripe_nota": "You pay on Stripe’s secure checkout: card, Apple Pay, Google Pay. You enter your address there.",
+      "stripe_attendi": "Taking you to payment…",
+      "stripe_errore": "The payment page did not open. Try again in a moment, or write to me at {email}.",
+      "stripe_spento": "Online orders open in a few days. To buy now, write to me at {email}: I reply the same day.",
+      "stripe_cambiato": "A price changed in the meantime: reload the page and check your cart.",
+      "grazie_t": "Thank you",
+      "grazie_riga": "Your payment went through. Stripe emails you the receipt; when the print ships I send you the tracking number.",
+      "grazie_torna": "Back to the photographs",
+      "annullato": "Payment cancelled: your cart is as you left it."
+    },
+    "altro": {
+      "descrizione": "Papers and frames, about, Prisma."
+    },
+    "isabella": {
+      "descrizione": "Ninni Sansonne: about and how to reach me.",
+      "sezioni": "Page sections",
+      "bio_t": "About",
+      "bio": "I’m Ninni. I make films with Prisma and, when the camera is off, photographs.",
+      "ritratto_alt": "Portrait of Ninni, coming soon.",
+      "atelier_t": "Studio",
+      "atelier_testo": "Every painting on this site was made here, in Via Felice Orsini in Andria.",
+      "atelier_alt1": "A brush on the checkered floor of the studio.",
+      "atelier_alt2": "Isabella's hand holding a brush against the white wall.",
+      "mostre_t": "Exhibitions",
+      "contatti_t": "Contact",
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "modulo_t": "Write to me",
+      "opera_msg": "I would like to know more about “{titolo}”.",
+      "successo": "Thank you, {nome}. I will reply soon.",
+      "invio": "Sending…",
+      "demo": "Demo: no message is sent.",
+      "nuova_scheda": "opens in a new tab",
+      "bio_ninni": "Director and artist. Every image is built like a scene: hard light, full colour, one detail out of place. Flowers and bodies turn just strange enough to make you look twice.",
+      "nato_ninni": "1995, Bisceglie",
+      "prisma": "PRISMA, my film studio",
+      "ritratto_presto": "Portrait coming soon",
+      "errore_invio": "The message did not go through. Try again, or write to me at {email}."
+    },
+    "info": {
+      "descrizione": "Shipping and returns, terms of sale, privacy, cookies and legal notes of Ninni Sansonne.",
+      "bozza": "",
+      "sezioni": "Page sections",
+      "termini_t": "Terms",
+      "privacy_t": "Privacy and cookies",
+      "sped_intro": "I check and pack every print by hand. Unframed prints travel in a rigid tube, framed ones in a crate. Tracking arrives by email.",
+      "tab_nota": "Editions: per piece. Prints: once per order. Business days from shipping.",
+      "giorni": "{min}⁠–⁠{max} days",
+      "preparazione": "Before shipping: limited editions {o} business days, prints {s}.",
+      "resi": "You have 14 days from delivery to return a print: write to me before shipping it and I will tell you how to pack it.",
+      "esclusi": "Custom sizes cannot be returned.",
+      "termini": [
+        [
+          "Seller",
+          "Ninni Sansonne, [address and VAT number to complete]."
+        ],
+        [
+          "The photographs",
+          "Prints are pigment on archival paper. The limited edition has a fixed number of copies, signed and numbered by hand, with a certificate. Colors on screen may look slightly different."
+        ],
+        [
+          "Prices",
+          "In euro, final prices: sold under the Italian flat-rate scheme, without VAT. Shipping shows in the cart before you pay."
+        ],
+        [
+          "Order and payment",
+          "You pay on Stripe by card, Apple Pay or Google Pay. The contract is concluded with the payment receipt."
+        ],
+        [
+          "Availability",
+          "If a copy of the edition turns out to be already sold after your order, I tell you and refund you in full."
+        ],
+        [
+          "Withdrawal",
+          "You have 14 days from delivery to withdraw without giving a reason."
+        ],
+        [
+          "Copyright",
+          "Buying a print does not include the right to reproduce it: that stays with me."
+        ]
+      ],
+      "privacy": [
+        [
+          "Controller",
+          "Ninni Sansonne, ciao@ninnisansonne.example."
+        ],
+        [
+          "What data",
+          "Name, contacts and address when you buy; what you write in the forms."
+        ],
+        [
+          "Why",
+          "To handle orders, deliveries and receipts, and to answer your messages."
+        ],
+        [
+          "With whom",
+          "Only those who need it: Stripe for payment, the courier, the accountant, website and email providers."
+        ],
+        [
+          "How long",
+          "Order data for as long as tax law requires; the rest until you ask me to delete it."
+        ],
+        [
+          "Your rights",
+          "You can see, correct or delete your data by writing to ciao@ninnisansonne.example, or contact the Italian data protection authority."
+        ]
+      ],
+      "cookie_t": "Cookies",
+      "cookie": "Necessary cookies make the cart and language work; Stripe uses its own during payment. There are no statistics cookies here.",
+      "scelta_tutti": "Your choice: all cookies.",
+      "scelta_necessari": "Your choice: necessary only.",
+      "scelta_nessuna": "You haven't chosen yet.",
+      "cambia": "Change your choice",
+      "piva": "VAT no. [to complete]",
+      "paese": "Italy",
+      "diritti": "Photographs and texts © Ninni Sansonne: no reproduction without permission.",
+      "demo": "",
+      "prezzi_forfettario": "Final prices: no tax is added at payment (Italian flat-rate scheme).",
+      "danni": "Photograph the parcel before opening it and accept it with reservation. Write to me within 48 hours with the pictures: I reprint or refund."
+    },
+    "cookie": {
+      "regione": "Cookies",
+      "testo": "I only use the cookies the cart and language need. No statistics, no ads.",
+      "info": "Privacy and cookies"
+    },
+    "nontrovata": {
+      "titolo": "Page not found",
+      "riga": "This page isn't here."
+    },
+    "cursore": {
+      "apri": "Open",
+      "vedi": "View",
+      "parete": "Wall",
+      "ingrandisci": "Zoom"
+    },
+    "catalogo": {
+      "ninni_descrizione": "Photographs by Ninni Sansonne: fine art prints and one limited edition, signed by hand.",
+      "nota_edizioni": "A few copies, signed and numbered by hand. The price rises as the edition sells.",
+      "nota_stampe": "On cotton or Japanese papers, in three sizes. Frame optional."
+    },
+    "edizione": {
+      "restano": "{n} of {di} left",
+      "ultima": "Last copy",
+      "esaurita": "Sold out",
+      "esaurita_nota": "All {n} copies are sold. The print is still available.",
+      "numero": "No. {n} of {di}",
+      "sale_1": "Last copy at this price. The next one costs {prezzo}.",
+      "sale_n": "{n} more copies at this price, then {prezzo}.",
+      "scaglioni": "Edition prices, copy by copy",
+      "venduti": "sold",
+      "firma": "Signed and numbered by hand by {autore}, with certificate",
+      "tempi_senza_cornice": "Printed and signed in {giorni} business days",
+      "incluso": "frame included",
+      "aggiungi": "Take no. {n}",
+      "etichetta": "Edition",
+      "valore": "{n} copies + {pa} artist’s proofs",
+      "valore_serie": "{n} sets + {pa} artist’s proofs",
+      "valore_serie_1": "{n} sets + 1 artist’s proof",
+      "valore_1": "{n} copies + 1 artist’s proof",
+      "serie": "A series of {n} prints, each {misura}, sold only as a whole",
+      "serie_breve": "{n} prints {misura}"
+    },
+    "carte": {
+      "descrizione": "The fine art papers and frames I use for prints and the limited edition, with prices.",
+      "lead": "I print with pigment inks on cotton and Japanese papers. I check every print myself before it leaves.",
+      "carte_t": "Papers",
+      "solo_edizioni": "editions only",
+      "cornici_t": "Frames",
+      "fascia_s": "up to 45 cm",
+      "fascia_m": "up to 60 cm",
+      "fascia_l": "up to 90 cm",
+      "edizioni_t": "Limited edition",
+      "ed_1": "Face: 5 copies plus 1 artist’s proof. Once they are gone, no more are printed.",
+      "ed_2": "Each copy is signed and numbered by hand on the back and comes with its certificate.",
+      "ed_3": "The first copies cost less: the price rises in steps as the edition sells.",
+      "ed_4": "Face arrives framed in walnut, ready to hang.",
+      "vai": "See the edition"
+    }
+  }
+}

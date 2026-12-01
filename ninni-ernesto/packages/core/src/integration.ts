@@ -13,7 +13,7 @@
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { appendFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
+import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { astroI18nConfig } from './i18n/config.ts';
@@ -23,6 +23,8 @@ export interface IsabellaCoreOptions {
   assetsDir?: string;
   /** Sub-folders of the assets folder copied into the build (default `['opere', 'foto', 'ar']`). */
   assetFolders?: string[];
+  /** Optional filter on copied assets: path relative to the assets folder (e.g. `opere/51/x.webp`); false = skip. */
+  assetFilter?: (relativePath: string) => boolean;
   /** Public URL prefix (must match `PUBLIC_ISA_ASSETS_BASE`, default `/assets/`). */
   publicPath?: string;
   /** Set Astro i18n automatically (default true). */
@@ -109,7 +111,12 @@ export default function isabellaCore(options: IsabellaCoreOptions = {}): AstroIn
         for (const folder of folders) {
           const from = join(assetsDir, folder);
           if (!existsSync(from)) continue;
-          await cp(from, join(out, folder), { recursive: true, dereference: true });
+          const filtro = options.assetFilter;
+          await cp(from, join(out, folder), {
+            recursive: true,
+            dereference: true,
+            ...(filtro ? { filter: (src: string) => src === from || filtro(relative(assetsDir, src).split(sep).join('/')) } : {}),
+          });
         }
         logger.info(`copied assets (${folders.join(', ')}) to ${publicPath}`);
 

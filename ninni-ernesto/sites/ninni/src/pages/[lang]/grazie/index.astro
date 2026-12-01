@@ -1,0 +1,41 @@
+---
+/**
+ * /[lang]/grazie/ — ritorno da Stripe dopo il pagamento (success_url di netlify/checkout.mts, con ?s=id sessione).
+ * Svuota il carrello solo se si arriva da Stripe (c'è ?s=), così un link aperto per sbaglio non lo cancella.
+ */
+import Base from '../../../layouts/Base.astro';
+import Freccia from '../../../components/Freccia.astro';
+import { localeStaticPaths } from '@ne/core/i18n';
+import { fit } from '../../../lib/fit';
+import { href, useT, type Locale } from '../../../lib/i18n';
+import { EMAIL } from '../../../lib/nav';
+
+export const getStaticPaths = () => localeStaticPaths();
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const titolo = t('galleria.acquisto.grazie_t');
+const f = fit(titolo);
+---
+<Base lang={lang} title={titolo} noindex acquisto="carrello">
+  <section class="wrap grz">
+    <div class="titolo" style={f ? `--fit:${f}` : undefined}><h1>{titolo}</h1></div>
+    <p class="grz__t">{t('galleria.acquisto.grazie_riga')}</p>
+    <p class="grz__t"><a class="is__a" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <ul class="porte" role="list">
+      <li><a class="porta" href={href(lang, '/ninni/')}><span>{t('galleria.acquisto.grazie_torna')}</span><Freccia sottile /></a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .grz { padding-bottom: var(--s-7, 96px); }
+  .grz__t { max-width: 40ch; font-size: var(--t-body, 17px); line-height: var(--lh-text, 1.5); margin: 0 0 var(--s-3); }
+  .grz .porte { margin-top: var(--s-5); }
+</style>
+
+<script>
+  import { clearCart } from '@ne/core/cart';
+  const svuota = () => { if (location.pathname.includes('/grazie/') && new URLSearchParams(location.search).has('s')) clearCart(); };
+  svuota();
+  document.addEventListener('astro:page-load', svuota);
+</script>

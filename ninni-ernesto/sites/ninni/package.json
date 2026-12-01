@@ -1,0 +1,23 @@
+{
+  "name": "@ne/ninni",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ninni Sansonne: stampe fotografiche (Astro).",
+  "scripts": {
+    "dev": "astro dev --port 4333",
+    "build": "astro build",
+    "preview": "astro preview --port 4333",
+    "check": "astro check",
+    "qa": "node scripts/qa.mjs",
+    "testi": "node scripts/controlla-testi.mjs"
+  },
+  "dependencies": {
+    "@ne/core": "*",
+    "astro": "7.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "typescript": "6.0.3"
+  }
+}
