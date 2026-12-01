@@ -42,7 +42,6 @@ export function wireContacts(root = document) {
   root.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${CONTATTI.whatsapp}` })
   root.querySelectorAll('[data-mail]').forEach(a => { a.href = `mailto:${CONTATTI.email}`; if (!a.textContent.trim()) a.textContent = CONTATTI.email })
   root.querySelectorAll('[data-ig]').forEach(a => { a.href = `https://instagram.com/${CONTATTI.instagram}`; if (!a.textContent.trim()) a.textContent = `@${CONTATTI.instagram}` })
-  root.querySelectorAll('[data-foto]').forEach(a => { a.href = CONTATTI.sitoFoto })
   root.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear() })
 }
 
