@@ -2,6 +2,12 @@
 # Netlify chiama questo script prima di ogni build: exit 0 = salta, exit 1 = costruisci.
 # Ogni pubblicazione costa crediti, quindi ogni progetto si ricostruisce solo se è cambiato il suo codice.
 set -uo pipefail
+# NE_SITO (foto, libera, ispirata) vince sul nome del progetto: vedi netlify-build.sh
+case "${NE_SITO:-}" in
+  foto) SITE_NAME=ninni-ernesto ;;
+  libera) SITE_NAME=ninni-ernesto-libera ;;
+  ispirata) SITE_NAME=ninni-ernesto-ispirata ;;
+esac
 PREV="${CACHED_COMMIT_REF:-}"
 CUR="${COMMIT_REF:-HEAD}"
 # primo deploy o storia non disponibile: costruisci

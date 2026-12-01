@@ -4,7 +4,14 @@
 #   ninni-ernesto-libera    → ninni-ernesto/sites/libera    (versione libera)
 #   ninni-ernesto-ispirata  → ninni-ernesto/sites/ispirata  (versione ispirata a Luke & Nik)
 #   qualsiasi altro         → PRISMA (radice del repo)
+# Se il progetto ha la variabile NE_SITO (foto, libera, ispirata) vince lei: così si può
+# cambiare il nome/indirizzo del progetto Netlify senza che si metta a pubblicare PRISMA.
 set -euo pipefail
+case "${NE_SITO:-}" in
+  foto) SITE_NAME=ninni-ernesto ;;
+  libera) SITE_NAME=ninni-ernesto-libera ;;
+  ispirata) SITE_NAME=ninni-ernesto-ispirata ;;
+esac
 case "${SITE_NAME:-}" in
   ninni-ernesto) SITO=foto ;;
   ninni-ernesto-libera) SITO=libera ;;
