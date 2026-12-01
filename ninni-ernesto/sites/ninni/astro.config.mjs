@@ -36,7 +36,7 @@ const fotoNinni = (rel) => {
 };
 
 export default defineConfig({
-  site: process.env.URL ?? 'https://ninni-sansonne.netlify.app',
+  site: process.env.URL ?? 'https://qv7ln3xr2pa9ke.netlify.app',
   trailingSlash: 'always',
   integrations: [isabellaCore({ assetFolders: ['opere', 'foto', 'ar'], assetFilter: fotoNinni })],
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
