@@ -1,0 +1,3 @@
+# Sito non pubblico: i motori di ricerca non devono indicizzarlo.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive

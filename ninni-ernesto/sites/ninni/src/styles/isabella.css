@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Galleria — P8 Isabella (pezzo 7). Titolo gigante, sottoindice attaccato sotto l'header, bio (ritratto 6 colonne +
+   testo 5 da 1024), atelier (2 foto 6 + 6), contatti (3 blocchi 4 + 4 + 4) e modulo.
+   ========================================================================== */
+
+.is { padding-bottom: var(--s-9); }
+.is__tit { padding-top: var(--s-4); }
+.is__tit h1 { padding-bottom: 0.12em; }
+html:has(.si--sempre) { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--touch) + var(--s-4)); }
+
+.is__sez { margin-top: var(--s-8); }
+.is__sez:first-of-type { margin-top: var(--s-4); }
+.is__h2 {
+  border-top: var(--line); padding-top: var(--s-3); margin-bottom: var(--s-5);
+  font-size: var(--t-tab); font-weight: var(--w-display); line-height: var(--lh-tab); letter-spacing: -0.02em;
+}
+:lang(zh) .is__h2 { letter-spacing: 0; }
+.is .isa-picture { display: block; background: var(--isa-dominant, var(--c-placeholder)) var(--isa-lqip, none) center / cover no-repeat; }
+.is .isa-picture img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- bio ---------- */
+.is__bio { display: grid; gap: var(--s-5); }
+.is__ritratto .isa-picture { aspect-ratio: 4 / 5; }
+.is__ritratto img { object-position: 50% 30%; }
+.is__testo { display: grid; gap: var(--s-6); align-content: space-between; }
+.is__bio-t { font-size: var(--t-lead); line-height: var(--lh-tight); max-width: 30rem; }
+.is__frase blockquote p {
+  font-size: var(--t-lead); font-weight: var(--w-strong); line-height: var(--lh-tight); letter-spacing: -0.01em; max-width: 30rem;
+}
+.is__frase blockquote { margin: 0; }
+.is__frase figcaption { margin-top: var(--s-2); font-size: var(--t-small); color: var(--c-mute); }
+:lang(zh) .is__frase blockquote p { letter-spacing: 0; }
+
+/* ---------- atelier ---------- */
+.is__foto2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+.is__foto2 .isa-picture { aspect-ratio: 2 / 3; }
+.is__riga { margin-top: var(--s-4); font-size: var(--t-cap); line-height: var(--lh-text); max-width: 34rem; }
+
+/* ---------- mostre (solo con dati) ---------- */
+.is__mostre li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 2px var(--s-4); padding-block: var(--s-3); border-bottom: var(--line-soft); font-size: var(--t-cap); }
+.is__mostre li > :last-child { grid-column: 2; }
+
+/* ---------- contatti ---------- */
+.is__blocchi { display: grid; gap: var(--s-5); }
+.is__b { display: grid; gap: var(--s-2); align-content: start; font-size: var(--t-cap); line-height: var(--lh-text); }
+.is__bt { font-size: var(--t-ui); font-weight: var(--w-strong); color: var(--c-mute); }
+.is__b .lnk { justify-self: start; margin-top: calc(-1 * var(--s-1)); }
+.is__a { display: inline-flex; align-items: center; min-height: var(--touch); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (hover: hover) { .is__a:hover { text-decoration-thickness: 2px; } }
+
+.is__modulo { margin-top: var(--s-8); display: grid; gap: var(--s-5); }
+.is__mt { font-size: var(--t-tab); font-weight: var(--w-display); line-height: var(--lh-tab); letter-spacing: -0.02em; }
+.is__mi { margin-top: var(--s-3); font-size: var(--t-cap); line-height: var(--lh-text); max-width: 28rem; }
+.ct { display: grid; gap: var(--s-5); }
+.ct__due { display: grid; gap: var(--s-5); }
+
+@media (min-width: 768px) {
+  .is__bio { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .is__ritratto { grid-column: 1 / span 5; }
+  .is__testo { grid-column: 6 / -1; padding-left: var(--s-4); }
+  .is__blocchi { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .ct__due { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+}
+@media (min-width: 1024px) {
+  .is__ritratto { grid-column: 1 / span 6; }
+  .is__ritratto .isa-picture { aspect-ratio: auto; height: min(78svh, 46vw); max-height: 980px; }
+  .is__testo { grid-column: 8 / span 5; padding-left: 0; }
+  .is__foto2 .isa-picture { aspect-ratio: auto; height: min(80svh, 40vw); max-height: 900px; }
+  .is__modulo { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .is__mod-int { grid-column: 1 / span 4; }
+  .is__mod-campi { grid-column: 6 / span 7; }
+}
+@media (min-width: 1440px) { .is__mod-campi { grid-column: 6 / span 6; } }
+/* telefono in orizzontale: il ritratto non riempie tutto lo schermo */
+@media (max-height: 500px) and (orientation: landscape) {
+  .is__ritratto .isa-picture { aspect-ratio: auto; height: 80svh; }
+}
+
+/* Ninni & Ernesto: due righe, una per fotografo */
+.is__due { display: grid; gap: var(--s-4); margin: 0; font-size: var(--t-cap); line-height: var(--lh-text); max-width: 30rem; }
+.is__due dt { font-weight: var(--w-strong); }
+.is__due dd { margin: 2px 0 0; color: var(--c-mute); }
+
+/* ---------- ritratto che si gira (04/11): davanti la foto, dietro chi sono in due colonne ---------- */
+.gira { perspective: 1800px; }
+.gira__in {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); outline: none;
+  transform-style: preserve-3d; transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.gira__faccia { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gira__retro {
+  transform: rotateY(180deg);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); align-content: end; align-items: start;
+  overflow: hidden;
+  padding: clamp(16px, 4vw, 48px);
+  /* il retro della stessa foto: buio caldo, i colori del ritratto appena sotto */
+  background: radial-gradient(120% 90% at 70% 20%, #5a2310 0%, #2a1209 45%, #120805 100%);
+  color: #f6efe8;
+}
+.gira__col { display: grid; align-content: end; gap: 6px; }
+.gira__nome { font-size: clamp(22px, 2.6vw, 40px); font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+.gira__nato { font-size: clamp(11px, 0.9vw, 13px); font-weight: 400; letter-spacing: 0.02em; color: rgb(246 239 232 / 0.6); font-variant-numeric: tabular-nums; }
+.gira__t { margin-top: clamp(4px, 1vw, 14px); font-size: clamp(12px, 1.05vw, 16px); font-weight: 250; line-height: 1.45; max-width: 28ch; }
+.gira__invito {
+  position: absolute; right: 12px; bottom: 12px; padding: 6px 10px;
+  font-size: 12px; font-weight: 400; line-height: 1; color: #fff; background: rgb(0 0 0 / 0.38);
+  border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity 300ms;
+}
+.gira__mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .gira__mouse { display: inline; }
+  .gira__tocco { display: none; }
+  .gira:hover .gira__in { transform: rotateY(180deg); }
+}
+.gira--girata .gira__in, .gira__in:focus-visible { transform: rotateY(180deg); }
+.gira__in:focus-visible { outline: 2px solid var(--c-ink, #000); outline-offset: 4px; }
+/* la faccia girata non prende il mouse né il tocco */
+.gira--girata .gira__fronte, .gira__in:focus-visible .gira__fronte { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .gira:hover .gira__fronte { pointer-events: none; } }
+/* le misure del ritratto restano quelle di prima anche sul retro */
+.gira .gira__fronte .isa-picture { height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .gira__in { transition: none; }
+}
+/* telefoni stretti (320–360): testo un filo più piccolo perché le due colonne stiano nella foto */
+@media (max-width: 360px) {
+  .gira__retro { gap: 12px; padding: 14px; }
+  .gira__nome { font-size: 20px; }
+  .gira__t { font-size: 11px; line-height: 1.4; }
+}
+
+/* Chi sono, segnaposto del ritratto (sito Ninni Sansonne): fondo arancio come il vecchio ritratto, dida sotto */
+.ri-presto { margin: 0; display: grid; gap: var(--s-3); }
+.ri-presto__fondo {
+  aspect-ratio: 4 / 5; display: grid; place-items: end start; padding: var(--s-3);
+  background: radial-gradient(120% 80% at 55% 45%, #ff8a1e 0%, #f2490c 45%, #6e1200 100%);
+}
+.ri-presto__t { font-size: var(--t-ui); color: rgb(255 255 255 / 0.75); letter-spacing: 0.02em; }
+.ri-presto__dida { display: grid; gap: 6px; margin-top: var(--s-5); color: var(--c-ink); }
+.ri-presto__dida .gira__nato { color: rgb(0 0 0 / 0.55); }
+.ri-presto__dida .gira__t { max-width: 40ch; }
+@media (min-width: 768px) {
+  .ri-presto__fondo { aspect-ratio: auto; height: min(62svh, 40vw); max-height: 820px; }
+}

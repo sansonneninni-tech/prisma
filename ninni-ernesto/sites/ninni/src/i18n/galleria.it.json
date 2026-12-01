@@ -1,0 +1,385 @@
+{
+  "galleria": {
+    "meta": {
+      "descrizione": "Fotografie di Ninni Sansonne: stampe fine art e un’edizione limitata, firmate e numerate."
+    },
+    "nav": {
+      "principale": "Principale",
+      "home_aria": "Ninni Sansonne, home",
+      "indice": "Indice",
+      "chiudi": "Chiudi",
+      "shop": "Shop",
+      "carrello": "Carrello",
+      "lingue": "Lingua",
+      "home": "Home",
+      "opere": "Foto",
+      "stampe": "Stampe",
+      "proposte": "Proposte di Isa",
+      "isabella": "Ninni",
+      "altro": "Altro",
+      "commissione": "Su commissione",
+      "prossimamente": "Prossimamente",
+      "contatti": "Contatti",
+      "info": "Info",
+      "carrello_pagina": "Carrello",
+      "salta": "Vai al contenuto",
+      "ninni": "Ninni",
+      "carte": "Carte e cornici",
+      "chi_siamo": "Chi sono",
+      "prisma": "PRISMA"
+    },
+    "indice": {
+      "titolo": "Indice del sito",
+      "voci": "Pagine",
+      "luogo": "Italia",
+      "demo": ""
+    },
+    "footer": {
+      "luogo": "Italia",
+      "instagram": "Instagram",
+      "spedizioni": "Spedizioni e resi",
+      "privacy": "Privacy",
+      "note_legali": "Note legali",
+      "demo": ""
+    },
+    "home": {
+      "acquista": "Acquista",
+      "pausa": "Pausa",
+      "riprendi": "Riprendi",
+      "atelier": "Atelier",
+      "scrivimi": "Scrivimi",
+      "seguimi": "Seguimi",
+      "indirizzo": "Italia",
+      "mazzo": "Le foto di Ninni attraversano lo schermo. Scorri o trascina, clicca una foto per aprirla.",
+      "guida": "Scorri o trascina",
+      "ed_restano": "Edizione di {di}, ne restano {n}",
+      "stampa_da": "stampa da {prezzo}",
+      "vai_ninni": "Tutte le foto"
+    },
+    "opere": {
+      "descrizione": "Fotografie in vendita, con formati e prezzi.",
+      "schede": "Edizioni limitate o stampe",
+      "originali": "Edizioni limitate",
+      "stampe": "Stampe",
+      "filtra": "Filtra",
+      "filtra_n": "Filtra ({n})",
+      "colore": "Colore",
+      "formato": "Formato",
+      "prezzo": "Prezzo",
+      "forma": "Forma",
+      "disponibilita": "Disponibilità",
+      "colori": {
+        "rossi": "Rossi",
+        "ocra": "Caldi",
+        "verdi": "Verdi",
+        "blu": "Blu",
+        "neri": "Bianco e nero",
+        "grigi": "Chiari"
+      },
+      "formati": {
+        "piccoli": "Piccoli",
+        "medi": "Medi",
+        "grandi": "Grandi",
+        "panoramici": "Panoramici"
+      },
+      "formati_nota": {
+        "piccoli": "fino a 70 cm con la cornice",
+        "medi": "70–100 cm",
+        "grandi": "da 100 cm"
+      },
+      "prezzi": {
+        "fino-3500": "Fino a {p}",
+        "3500-5000": "{a}–{b}",
+        "oltre-5000": "Oltre {p}"
+      },
+      "forme": {
+        "verticali": "Verticali",
+        "orizzontali": "Orizzontali",
+        "quadrate": "Quadrate"
+      },
+      "solo_disponibili": "Solo disponibili",
+      "mostra": "Mostra {n} foto",
+      "mostra_1": "Mostra 1 foto",
+      "mostra_0": "Nessuna foto",
+      "mostra_stampe": "Mostra {n} stampe",
+      "mostra_stampe_1": "Mostra 1 stampa",
+      "mostra_stampe_0": "Nessuna stampa",
+      "conteggio": "{n} foto",
+      "conteggio_1": "1 foto",
+      "conteggio_0": "Nessuna foto",
+      "conteggio_stampe": "{n} stampe",
+      "conteggio_stampe_1": "1 stampa",
+      "conteggio_stampe_0": "Nessuna stampa",
+      "azzera": "Azzera",
+      "vuoto": "Nessuna foto con questi filtri.",
+      "vuoto_stampe": "Nessuna stampa con questi filtri.",
+      "azzera_filtri": "Azzera i filtri",
+      "togli": "Togli {nome}",
+      "stampa_da": "stampa da {prezzo}",
+      "chiudi": "Chiudi"
+    },
+    "scheda": {
+      "descrizione": "{titolo}, fotografia. {misure}.",
+      "acquisto": "Acquisto",
+      "schede": "Edizione limitata o stampa",
+      "originale": "Edizione limitata",
+      "stampa": "Stampa",
+      "dati": "Dati della foto",
+      "spedizione_inclusa": "spedizione in Italia inclusa",
+      "spedizione_stampe": "spedizione in Italia {prezzo}",
+      "parete": "Vedi sulla tua parete",
+      "venduto": "Originale venduto",
+      "simile": "Un quadro simile, su commissione",
+      "particolare": "Particolare",
+      "ingrandisci": "Ingrandisci: {nome}",
+      "scala": "In scala, accanto a una persona alta 170 cm",
+      "persona": "170 cm",
+      "nel_carrello_n": "Nel carrello: {n}",
+      "max_stampe": "Al massimo {n} stampe uguali.",
+      "demo": "demo",
+      "vicine": "Altre foto",
+      "precedente": "Precedente",
+      "successiva": "Successiva",
+      "fotografo": "Fotografia di",
+      "luogo": "Luogo",
+      "stampa_t": "Stampa",
+      "stampa_v": "Pigmenti su carta d’archivio, oltre 100 anni senza sbiadire",
+      "carta": "Carta",
+      "cornice": "Cornice",
+      "piu": "+ {prezzo}",
+      "spedizione_gratis_da": "spedizione gratuita in Italia da {prezzo}",
+      "lente": "Lente: guarda da vicino carta e cornice",
+      "serie": "La serie"
+    },
+    "ar": {
+      "titolo": "Sulla tua parete",
+      "apri": "Apri la fotocamera",
+      "misura": "Stampa {misure}, in scala reale",
+      "misura_cornice": "{misure} con la cornice, in scala reale",
+      "ruota": "Trascina l’anteprima per girarla.",
+      "passi": "Come si fa",
+      "passo_1": "Inquadra la parete",
+      "passo_2": "Tocca dove appenderla",
+      "passo_3": "Fatto: è alla misura vera.",
+      "qr_titolo": "Inquadra col telefono",
+      "qr_testo": "Inquadralo con l'app Fotocamera: sul telefono si apre questa pagina. Tocca «Apri la fotocamera» e punta una parete."
+    },
+    "lente": {
+      "titolo": "Particolari",
+      "precedente": "Particolare precedente",
+      "successivo": "Particolare successivo",
+      "zoom": "Ingrandisci",
+      "riduci": "Riduci",
+      "contatore": "{n} di {tot}"
+    },
+    "acquisto": {
+      "procedi": "Vai al pagamento",
+      "originale": "Edizione limitata",
+      "stampa_carta": "Stampa",
+      "stampa_tela": "Stampa",
+      "quantita_di": "Quantità di {titolo}",
+      "inclusa": "Inclusa",
+      "al_checkout": "al checkout",
+      "totale_senza": "Totale senza spedizione",
+      "iva_una": "",
+      "venduta": "{titolo} è andata esaurita nel frattempo: l’ho tolta dal carrello.",
+      "vuoto": "Il carrello è vuoto.",
+      "paese": "Paese di consegna",
+      "paese_scegli": "Scegli il paese",
+      "consegna": "Consegna stimata: {date}",
+      "dazi": "Fuori dall'Unione Europea possono esserci dazi e imposte del paese di arrivo, a carico di chi riceve.",
+      "email_originale": "Hai scelto l’edizione limitata: la firmo, la numero e la incornicio prima di spedirla.",
+      "riepilogo": "Riepilogo",
+      "contatto": "Contatto",
+      "indirizzo": "Indirizzo di consegna",
+      "passi": "Passi",
+      "passo_fatto": "{nome}, fatto: torna a questo passo",
+      "demo_carta": "Pagamento finto. Usa la carta 4242 4242 4242 4242.",
+      "carta_prova": "Usa la carta di prova",
+      "termini": "Termini di vendita",
+      "grazie": "Grazie",
+      "pagato_carta": "Pagato con la carta che finisce con {n}.",
+      "pagato_rate": "Prima rata da {importo} pagata con Scalapay.",
+      "email_titolo": "L'email di conferma",
+      "oggetto": "Oggetto",
+      "obbligatorio": "Da compilare.",
+      "stripe_nota": "Paghi su Stripe, la pagina di pagamento sicura: carta, Apple Pay, Google Pay. L’indirizzo lo scrivi lì.",
+      "stripe_attendi": "Ti porto al pagamento…",
+      "stripe_errore": "Il pagamento non si è aperto. Riprova tra poco, oppure scrivimi a {email}.",
+      "stripe_spento": "Gli acquisti online aprono a giorni. Per comprare adesso scrivimi a {email}: ti rispondo in giornata.",
+      "stripe_cambiato": "Un prezzo è cambiato nel frattempo: ricarica la pagina e controlla il carrello.",
+      "grazie_t": "Grazie",
+      "grazie_riga": "Il pagamento è andato a buon fine. Stripe ti manda la ricevuta per email; quando la stampa parte ti scrivo con il numero di tracciamento.",
+      "grazie_torna": "Torna alle foto",
+      "annullato": "Pagamento annullato: il carrello è com’era."
+    },
+    "altro": {
+      "descrizione": "Carte e cornici, chi sono, Prisma."
+    },
+    "isabella": {
+      "descrizione": "Ninni Sansonne: chi sono e come scrivermi.",
+      "sezioni": "Sezioni della pagina",
+      "bio_t": "Chi sono",
+      "bio": "Sono Ninni. Faccio video con Prisma e, quando la telecamera è spenta, fotografie.",
+      "ritratto_alt": "Ritratto di Ninni, in arrivo.",
+      "atelier_t": "Atelier",
+      "atelier_testo": "Tutti i quadri di questo sito sono nati qui, in via Felice Orsini ad Andria.",
+      "atelier_alt1": "Un pennello sul pavimento a scacchi dell'atelier.",
+      "atelier_alt2": "La mano di Isabella con il pennello, contro la parete bianca.",
+      "mostre_t": "Mostre",
+      "contatti_t": "Contatti",
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "modulo_t": "Scrivimi qui",
+      "opera_msg": "Vorrei sapere di più su «{titolo}».",
+      "successo": "Grazie, {nome}. Ti rispondo presto.",
+      "invio": "Invio…",
+      "demo": "Demo: nessun messaggio viene inviato.",
+      "nuova_scheda": "si apre in una nuova scheda",
+      "bio_ninni": "Regista e artista. Costruisce ogni immagine come una scena: luce decisa, colore pieno, un dettaglio fuori posto. Fiori e corpi diventano strani quanto basta per guardarli due volte.",
+      "nato_ninni": "1995, Bisceglie",
+      "prisma": "PRISMA, il mio studio video",
+      "ritratto_presto": "Ritratto in arrivo",
+      "errore_invio": "Il messaggio non è partito. Riprova, oppure scrivimi a {email}."
+    },
+    "info": {
+      "descrizione": "Spedizioni e resi, termini di vendita, privacy, cookie e note legali di Ninni Sansonne.",
+      "bozza": "",
+      "sezioni": "Sezioni della pagina",
+      "termini_t": "Termini",
+      "privacy_t": "Privacy e cookie",
+      "sped_intro": "Ogni stampa la controllo e la imballo a mano. Senza cornice viaggia in un tubo rigido, con la cornice in una cassa. Il tracciamento arriva per email.",
+      "tab_nota": "Edizioni: a pezzo. Stampe: una volta per ordine. Giorni lavorativi dalla spedizione.",
+      "giorni": "{min}⁠–⁠{max} giorni",
+      "preparazione": "Prima della partenza: edizioni limitate {o} giorni lavorativi, stampe {s}.",
+      "resi": "Hai 14 giorni dal ricevimento per restituire una stampa: scrivimi prima di spedirla e ti dico come imballarla.",
+      "esclusi": "Non si rendono i formati su misura.",
+      "termini": [
+        [
+          "Chi vende",
+          "Ninni Sansonne, [indirizzo e P.IVA da completare]."
+        ],
+        [
+          "Le foto",
+          "Le stampe sono a pigmenti su carta d’archivio. L’edizione limitata ha un numero fisso di copie, firmate e numerate a mano, con certificato. Sullo schermo i colori possono sembrare un po’ diversi."
+        ],
+        [
+          "Prezzi",
+          "In euro, prezzi finali: operazione in regime forfettario, senza IVA. La spedizione si vede nel carrello, prima di pagare."
+        ],
+        [
+          "Ordine e pagamento",
+          "Si paga su Stripe con carta, Apple Pay o Google Pay. Il contratto si conclude con la ricevuta del pagamento."
+        ],
+        [
+          "Disponibilità",
+          "Se una copia dell’edizione risulta già venduta dopo il tuo ordine, ti avviso e ti rimborso per intero."
+        ],
+        [
+          "Recesso",
+          "Hai 14 giorni dal ricevimento per recedere, senza dare un motivo."
+        ],
+        [
+          "Diritti d’autore",
+          "Chi compra una stampa non compra il diritto di riprodurla: resta a me."
+        ]
+      ],
+      "privacy": [
+        [
+          "Titolare",
+          "Ninni Sansonne, ciao@ninnisansonne.example."
+        ],
+        [
+          "Quali dati",
+          "Nome, contatti e indirizzo quando compri; quello che scrivi nei moduli."
+        ],
+        [
+          "Perché",
+          "Per gestire ordini, consegne e ricevute e per rispondere ai tuoi messaggi."
+        ],
+        [
+          "Con chi",
+          "Solo con chi serve: Stripe per il pagamento, il corriere, il commercialista, i fornitori del sito e dell’email."
+        ],
+        [
+          "Per quanto tempo",
+          "I dati degli ordini per il tempo chiesto dalla legge fiscale; gli altri finché non chiedi di cancellarli."
+        ],
+        [
+          "I tuoi diritti",
+          "Puoi vedere, correggere o cancellare i tuoi dati scrivendo a ciao@ninnisansonne.example, oppure rivolgerti al Garante per la protezione dei dati personali."
+        ]
+      ],
+      "cookie_t": "Cookie",
+      "cookie": "I cookie necessari fanno funzionare carrello e lingua; Stripe usa i suoi durante il pagamento. Cookie statistici qui non ce ne sono.",
+      "scelta_tutti": "La tua scelta: tutti i cookie.",
+      "scelta_necessari": "La tua scelta: solo i necessari.",
+      "scelta_nessuna": "Non hai ancora scelto.",
+      "cambia": "Cambia la scelta",
+      "piva": "P.IVA [da completare]",
+      "paese": "Italia",
+      "diritti": "Foto e testi © Ninni Sansonne: non si riproducono senza permesso.",
+      "demo": "",
+      "prezzi_forfettario": "Prezzi finali: nessuna imposta si aggiunge al pagamento (regime forfettario).",
+      "danni": "Fotografa il pacco prima di aprirlo e accetta con riserva. Scrivimi entro 48 ore con le foto: ristampo o rimborso."
+    },
+    "cookie": {
+      "regione": "Cookie",
+      "testo": "Uso solo i cookie che servono al carrello e alla lingua. Niente statistiche, niente pubblicità.",
+      "info": "Privacy e cookie"
+    },
+    "nontrovata": {
+      "titolo": "Pagina non trovata",
+      "riga": "Questa pagina non c'è."
+    },
+    "cursore": {
+      "apri": "Apri",
+      "vedi": "Vedi",
+      "parete": "Parete",
+      "ingrandisci": "Ingrandisci"
+    },
+    "catalogo": {
+      "ninni_descrizione": "Le fotografie di Ninni Sansonne: stampe fine art e un’edizione limitata, firmate a mano.",
+      "nota_edizioni": "Poche copie, firmate e numerate a mano. Il prezzo sale man mano che l’edizione si esaurisce.",
+      "nota_stampe": "Su carte di cotone o giapponesi, in tre formati. Cornice a scelta."
+    },
+    "edizione": {
+      "restano": "Restano {n} di {di}",
+      "ultima": "Ultima copia",
+      "esaurita": "Esaurita",
+      "esaurita_nota": "Tutte le {n} copie sono state vendute. Resta la stampa.",
+      "numero": "N° {n} di {di}",
+      "sale_1": "Ultima copia a questo prezzo. La prossima costa {prezzo}.",
+      "sale_n": "Ancora {n} copie a questo prezzo, poi {prezzo}.",
+      "scaglioni": "Prezzi dell’edizione, copia per copia",
+      "venduti": "venduti",
+      "firma": "Firmata e numerata a mano da {autore}, con certificato",
+      "tempi_senza_cornice": "Stampate e firmate in {giorni} giorni lavorativi",
+      "incluso": "cornice inclusa",
+      "aggiungi": "Prendi la n° {n}",
+      "etichetta": "Edizione",
+      "valore": "{n} copie + {pa} prove d’artista",
+      "valore_serie": "{n} serie + {pa} prove d’artista",
+      "valore_serie_1": "{n} serie + 1 prova d’artista",
+      "valore_1": "{n} copie + 1 prova d’artista",
+      "serie": "Serie di {n} stampe, ognuna {misura}: si vende solo intera",
+      "serie_breve": "{n} stampe {misura}"
+    },
+    "carte": {
+      "descrizione": "Le carte fine art e le cornici che uso per le stampe e per l’edizione limitata, con i prezzi.",
+      "lead": "Stampo a pigmenti su carte di cotone e carte giapponesi. Ogni stampa la controllo io prima che parta.",
+      "carte_t": "Carte",
+      "solo_edizioni": "solo edizioni",
+      "cornici_t": "Cornici",
+      "fascia_s": "fino a 45 cm",
+      "fascia_m": "fino a 60 cm",
+      "fascia_l": "fino a 90 cm",
+      "edizioni_t": "Edizione limitata",
+      "ed_1": "Volto: 5 copie più 1 prova d’artista. Finite quelle, non se ne stampano altre.",
+      "ed_2": "Ogni copia è firmata e numerata a mano sul retro e ha il suo certificato.",
+      "ed_3": "Le prime copie costano meno: il prezzo sale a scaglioni man mano che l’edizione si vende.",
+      "ed_4": "Volto arriva incorniciato in noce, pronto da appendere.",
+      "vai": "Vedi l’edizione"
+    }
+  }
+}

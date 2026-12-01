@@ -2,11 +2,12 @@
 # Netlify chiama questo script prima di ogni build: exit 0 = salta, exit 1 = costruisci.
 # Ogni pubblicazione costa crediti, quindi ogni progetto si ricostruisce solo se è cambiato il suo codice.
 set -uo pipefail
-# NE_SITO (foto, libera, ispirata) vince sul nome del progetto: vedi netlify-build.sh
+# NE_SITO (foto, libera, ispirata, ninni) vince sul nome del progetto: vedi netlify-build.sh
 case "${NE_SITO:-}" in
   foto) SITE_NAME=ninni-ernesto ;;
   libera) SITE_NAME=ninni-ernesto-libera ;;
   ispirata) SITE_NAME=ninni-ernesto-ispirata ;;
+  ninni) SITE_NAME=ninni-sansonne ;;
 esac
 PREV="${CACHED_COMMIT_REF:-}"
 CUR="${COMMIT_REF:-HEAD}"
@@ -18,6 +19,7 @@ case "${SITE_NAME:-}" in
   ninni-ernesto) PERCORSI="$COMUNI $NE ninni-ernesto/sites/foto" ;;
   ninni-ernesto-libera) PERCORSI="$COMUNI $NE ninni-ernesto/sites/libera" ;;
   ninni-ernesto-ispirata) PERCORSI="$COMUNI $NE ninni-ernesto/sites/ispirata" ;;
+  ninni-sansonne) PERCORSI="$COMUNI $NE ninni-ernesto/sites/ninni" ;;
   *)
     # PRISMA: tutto tranne ninni-ernesto/
     if git diff --quiet "$PREV" "$CUR" -- . ':(exclude)ninni-ernesto'; then exit 0; else exit 1; fi ;;
