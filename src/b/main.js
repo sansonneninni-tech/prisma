@@ -48,7 +48,7 @@ const EN = {
   'ask': 'Ask', 'ex': 'Watch an example', 'pv.k': 'Example',
   'f.note': 'Prices on request: the quote follows the brief.',
   's.h': 'Two people,<br />from&nbsp;brief to export.', 's.alt': 'Ninni and Ernesto, PRISMA',
-  's.team': 'Studio · Puglia', 's.ninni': 'Direction, edit, colour', 's.ernesto': 'Production and clients',
+  's.team': 'Studio · Puglia', 's.ninni': 'Direction, edit, colour', 's.ernesto': 'Production and clients', 's.foto': 'Photography · Ninni &amp; Ernesto',
   's.direct': 'Contacts', 's.clients': 'Clients', 's.name': 'Name', 's.fmt': 'What you need', 's.msg': 'The project, in two lines', 's.send': 'Send',
   's.ok': 'Got it. We’ll reply soon.', 's.err': 'Something went wrong. Write us on WhatsApp.',
   'all': 'All', 'w.one': 'work', 'w.many': 'works', 'pl.back': 'All work', 'pl.close': 'Close', 'pl.dl': 'Download original', 'pl.case': 'Open the case', 'drive': 'Watch on Drive',
@@ -107,13 +107,23 @@ function slide(el, from, to, dur, easing = EIO) {
 }
 /* i contenuti salgono di poco e compaiono, uno dopo l'altro; si somma ai transform che hanno già */
 function rise(kids, { y = 24, at = .38, each = .04, dur = .7, fade = true } = {}) {
-  if (reduced) return
+  if (reduced || !kids.length) return
+  const an = []
   kids.forEach((k, i) => {
     const o = { duration: ms(dur), delay: ms(at + i * each), easing: EOUT, fill: 'backwards' }
     /* translate (non transform): si somma da solo ai transform esistenti e resta sul compositore */
-    k.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], o)
-    if (fade) k.animate([{ opacity: 0 }, {}], o)
+    an.push(k.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], o))
+    if (fade) an.push(k.animate([{ opacity: 0 }, {}], o))
   })
+  setTimeout(() => settle(an, kids), ms(at + kids.length * each + dur) + 500)
+}
+/* a entrata finita nessun contenuto resta nascosto o spostato: un'entrata rimasta a metà (interrotta, ferma)
+   si chiude qui, e i contenuti si ridipingono una volta, a pagina ferma, così nessuno resta invisibile sullo schermo */
+function settle(an, kids) {
+  an.forEach(a => { if (a.playState !== 'finished' && a.playState !== 'idle') try { a.finish() } catch { a.cancel() } })
+  const nudge = kids.filter(k => !k.style.opacity)
+  nudge.forEach(k => { k.style.opacity = '.999' })
+  requestAnimationFrame(() => requestAnimationFrame(() => nudge.forEach(k => { if (k.style.opacity === '0.999') k.style.removeProperty('opacity') })))
 }
 /* finestre a tutto schermo: entrano dal basso ed escono verso il basso */
 function sheetIn(el, kids) {
@@ -832,6 +842,14 @@ function pgEnter(i) {
   /* l'azzeramento misura il prisma: si fa a pagina ferma, quando il browser è libero */
   else if (sysSeen) { sysSeen = false; sysT = setTimeout(() => { if (!(cur === 2 && pgAt[2] === 1)) sysEmpty() }, 160) }
   pvSync()
+  askFocus()
+}
+/* arrivati da "Chiedi": sul computer si scrive subito nel modulo (sul telefono niente tastiera che salta su da sola) */
+let askF = false
+function askFocus() {
+  if (!askF) return
+  askF = false
+  if (cur === 3 && !coarse) $('[data-form] input[name="nome"]')?.focus({ preventScroll: true })
 }
 let busy = false, lockUntil = 0, queued = 0, runAt = 0
 /* un gesto nuovo che arriva mentre la pagina sta ancora arrivando non va perso: parte appena finisce */
@@ -1030,9 +1048,9 @@ addEventListener('keydown', (e) => {
 $('[data-to-sys]').addEventListener('click', (e) => { e.preventDefault(); goTo(2, 1) })
 $$('[data-go]').forEach(a => a.addEventListener('click', (e) => {
   e.preventDefault()
-  if (a.dataset.ask) { const r = $(`[data-ask-chips] input[value="${a.dataset.ask}"]`); if (r) r.checked = true }
-  /* "Chiedi" porta dritto al modulo */
-  const go = () => nav.go(+a.dataset.go, a.dataset.ask ? 9 : 0)
+  if (a.dataset.ask) { const r = $(`[data-ask-chips] input[value="${a.dataset.ask}"]`); if (r) r.checked = true; askF = true }
+  /* "Chiedi" porta dritto al modulo (sul telefono: alla pagina del modulo) */
+  const go = () => { nav.go(+a.dataset.go, a.dataset.ask ? 9 : 0); if (cur === 3 && !busy) askFocus() }
   if (!pl.hidden) { plClose(); setTimeout(() => { if (csOpenNow()) csClose(false, go); else go() }, reduced ? 0 : 750) } else if (csOpenNow()) csClose(false, go); else go()
 }))
 addEventListener('hashchange', () => {

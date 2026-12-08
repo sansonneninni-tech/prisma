@@ -4,11 +4,14 @@
    ========================================================= */
 
 export const CONTATTI = {
-  // SEGNAPOSTO: sostituire con i dati veri
-  whatsapp: '390000000000',           // solo cifre, con prefisso internazionale
-  whatsappLabel: '+39 000 000 0000',
-  email: 'ciao@prisma-studio.it',
+  // WhatsApp: numero solo cifre, con prefisso internazionale
+  whatsapp: [
+    { nome: 'Ninni', numero: '393494675381', label: '+39 349 467 5381' },
+    { nome: 'Ernesto', numero: '393791741288', label: '+39 379 174 1288' },
+  ],
+  email: 'info@prismaproduzioni.com',
   instagram: 'prisma.mov',
+  sitoFoto: 'https://fzobomm8v0dmvi.netlify.app/', // sito foto Ninni & Ernesto
 }
 
 /* Formati: id usati nei filtri del portfolio e nel modulo */
