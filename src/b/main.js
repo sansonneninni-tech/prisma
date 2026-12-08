@@ -35,7 +35,7 @@ const EN = {
   'pr.1': 'editorial', 'pr.2': 'short', 'pr.3': 'micro', 'pr.src': 'shoot day',
   'st.1': 'shoot day', 'st.2': 'pieces shot, one visual language', 'st.3': 'editorial, short, micro', 'st.4': 'ready to post, in&nbsp;the&nbsp;reserve for 12 months',
   'cal.1': 'ready', 'cal.2': 'in&nbsp;the&nbsp;reserve, 12 months', 'cue.sys': 'Recommended: the content system', 'one.h': 'Three formats',
-  'sys.ask': 'Ask for the system', 'sys.case': 'The system at work: Isabella Pistillo',
+  'sys.ask': 'Ask', 'sys.case': 'The system at work: Isabella Pistillo',
   'sys.res': 'The reserve opens when you need it: +3&nbsp;short&nbsp;· +3&nbsp;short and&nbsp;5&nbsp;micro&nbsp;· all&nbsp;24.',
   'one.k': 'Formats',
   'f.evento': 'Event reel', 'f.evento.d': 'One vertical reel up to 45″, ready the day after the event.',
@@ -650,7 +650,9 @@ const steps = $$('.stp__i'), stpList = $('[data-steps]')
 const ticksEl = $('[data-ticks]')
 for (let i = 0; i < 38; i++) ticksEl.append(document.createElement('i'))
 const ticks = $$('i', ticksEl)
-const rays = $$('.pr__rays line', prism)
+const rays = $$('.pr__rays line', prism), fans = $$('.pr__fans polygon', prism)
+/* il punto dove la luce entra nel prisma e si divide (coordinate del disegno, 700 x 300) */
+const CX = 330, CY = 134
 rays.forEach(l => { l.dataset.x = l.getAttribute('x2'); l.dataset.y = l.getAttribute('y2') })
 /* i raggi finiscono prima della loro etichetta, a qualsiasi larghezza; l'etichetta sta al centro del suo fascio */
 rays.forEach(l => { l.dataset.ox = l.dataset.x; l.dataset.oy = l.dataset.y })
@@ -666,10 +668,13 @@ function fitRays() {
     let sy = 0
     const group = rays.filter(l => l.dataset.g === o.g)
     group.forEach(l => {
-      const t = (end - 375) / (700 - 375)
-      l.dataset.x = end; l.dataset.y = 126 + (+l.dataset.oy - 126) * t; sy += +l.dataset.y
+      const t = (end - CX) / (700 - CX)
+      l.dataset.x = end; l.dataset.y = CY + (+l.dataset.oy - CY) * t; sy += +l.dataset.y
       if (raysOpen) { l.setAttribute('x2', l.dataset.x); l.setAttribute('y2', l.dataset.y) }
     })
+    /* il fascio pieno tra il primo e l'ultimo raggio del gruppo: dà corpo alla luce */
+    const fan = fans.find(f => f.dataset.g === o.g)
+    if (fan) fan.setAttribute('points', `${CX},${CY} ${end},${group[0].dataset.y} ${end},${group[group.length - 1].dataset.y}`)
     o.top = (sy / group.length) / 300 * h - o.hh / 2
   })
   /* su schermi stretti le etichette non si sovrappongono: la prima sale se serve */
@@ -680,14 +685,36 @@ function fitRays() {
 }
 new ResizeObserver(fitRays).observe(prSvg)
 const SVGNS = 'http://www.w3.org/2000/svg'
-const IN = [[0, 152], [285, 126], [375, 126]]
+const IN = [[0, 152], [296, 135.9], [CX, CY]]
 let sysTl = null, sysLoop = null, sysSeen = false
+/* tetraedro regolare, come nell'apertura: le facce si posano una volta (e a ogni cambio di misura), poi gira il CSS */
+const prTetra = $('[data-pr-tetra]', prism), prSpin = $('.tetra__sp', prTetra), prCore = $('.pr__core', prism)
+function tetraBuild() {
+  const sz = prTetra.clientWidth
+  if (!sz || tetraBuild.sz === sz) return
+  tetraBuild.sz = sz
+  const r3 = Math.sqrt(3), h = sz * r3 / 2
+  const V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(c => c / r3 * sz / 2 * 1.06))
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k]
+  const nrm = (a) => mul(a, 1 / Math.hypot(a[0], a[1], a[2])), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  const L = nrm([-.45, -.75, .6])
+  ;[[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]].forEach((ix, i) => {
+    const A = V[ix[0]], B = V[ix[1]], C = V[ix[2]], el = prTetra.querySelectorAll('.tf')[i]
+    el.style.width = `${sz}px`; el.style.height = `${h}px`
+    const U = mul(sub(C, B), 1 / sz), W = mul(sub(mul(U, sz / 2), sub(A, B)), 1 / h), O = sub(B, mul(W, h))
+    let N = nrm([U[1] * W[2] - U[2] * W[1], U[2] * W[0] - U[0] * W[2], U[0] * W[1] - U[1] * W[0]])
+    if (dot(N, mul([A[0] + B[0] + C[0], A[1] + B[1] + C[1], A[2] + B[2] + C[2]], 1 / 3)) < 0) N = mul(N, -1)
+    el.style.transform = `matrix3d(${[...U, 0, ...W, 0, ...N, 0, ...O, 1].join(',')})`
+    el.firstChild.style.opacity = (.5 - Math.max(0, dot(N, L)) * .5).toFixed(2)
+  })
+}
+new ResizeObserver(tetraBuild).observe(prTetra)
 const stepOn = (n) => () => { steps.forEach((li, k) => li.classList.toggle('is-on', k === n)); stpList.classList.remove('is-done') }
 function countUp(el, to, d = .9) { const o = { v: 0 }; let last = -1; return gsap.to(o, { v: to, duration: d, ease: 'power2.out', onUpdate: () => { const n = Math.round(o.v); if (n !== last) { last = n; el.textContent = n } } }) }
 function sysFinal() {
   steps.forEach(li => li.classList.remove('is-on')); stpList.classList.add('is-done')
   ticks.forEach((t, k) => { t.className = k < 14 ? 'is-rdy' : 'is-res' })
-  gsap.set(['.pr__in', '.pr__beam', '.pr__body', '.pr__line', '.pr__edge', '.pr__src', '.pr__l', '.pr__cal', '.pr__calk > span'], { clearProps: 'all' })
+  gsap.set(['.pr__in', '.pr__tetra', '.pr__core', '.pr__shadow', '.pr__fans', prSpin, '.pr__src', '.pr__l', '.pr__cal', '.pr__calk > span'], { clearProps: 'all' })
   raysOpen = true
   rays.forEach(l => { l.setAttribute('x2', l.dataset.x); l.setAttribute('y2', l.dataset.y) })
   gsap.set('.pr__rays', { opacity: 1 })
@@ -706,8 +733,9 @@ function pulse() {
   tl.fromTo(pIn, { ...P(IN[0][0], IN[0][1]), opacity: 0, backgroundColor: '#0B0A0A' }, { ...P(IN[1][0], IN[1][1]), opacity: 1, duration: 1.1, ease: 'power1.in' })
     .to(pIn, { ...P(IN[2][0], IN[2][1]), backgroundColor: '#E8722A', duration: .35, ease: 'none' })
     .set(pIn, { opacity: 0 })
+    .fromTo(prCore, { scale: 1 }, { scale: 1.14, duration: .3, ease: 'sine.out', yoyo: true, repeat: 1 }, 1.4)
   rays.forEach((l, k) => {
-    tl.fromTo(pOut[k], { ...P(375, 126), opacity: 1 }, { ...P(+l.dataset.x, +l.dataset.y), opacity: 0, duration: 1.5, ease: 'power1.out' }, 1.45)
+    tl.fromTo(pOut[k], { ...P(CX, CY), opacity: 1 }, { ...P(+l.dataset.x, +l.dataset.y), opacity: 0, duration: 1.5, ease: 'power1.out' }, 1.45)
   })
   return tl
 }
@@ -718,12 +746,14 @@ function sysEmpty() {
   steps.forEach(li => li.classList.remove('is-on')); stpList.classList.remove('is-done')
   ticks.forEach(t => { t.className = '' })
   raysOpen = false
-  rays.forEach(l => { l.setAttribute('x2', 375); l.setAttribute('y2', 126) })
+  rays.forEach(l => { l.setAttribute('x2', CX); l.setAttribute('y2', CY) })
   /* misura le etichette con i numeri veri, poi le azzera: niente scatto alla fine */
   $$('.pr__l b', prism).forEach(b => { b.textContent = b.dataset.n })
   fitRays()
   $$('.pr__l b', prism).forEach(b => { b.textContent = '0' })
-  gsap.set(['.pr__body', '.pr__line', '.pr__edge', '.pr__beam', '.pr__l', '.pr__cal', '.pr__src', '.pr__rays', '.pr__calk > span'], { opacity: 0 })
+  gsap.set(['.pr__l', '.pr__cal', '.pr__src', '.pr__rays', '.pr__fans', '.pr__core', '.pr__calk > span'], { opacity: 0 })
+  /* il prisma c'è già, spento: si accende quando la luce lo raggiunge */
+  gsap.set('.pr__tetra', { opacity: .38 }); gsap.set('.pr__shadow', { opacity: .5 }); gsap.set(prSpin, { rotationY: 0 })
   gsap.set('.pr__in', { attr: { x2: 0, y2: 152 } })
 }
 function sysPlay() {
@@ -735,15 +765,19 @@ function sysPlay() {
     /* 01 · una giornata di riprese: la luce entra */
     .add(stepOn(0))
     .fromTo('.pr__src', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .6 }, 0)
-    .fromTo('.pr__in', { attr: { x2: 0, y2: 152 } }, { attr: { x2: 285, y2: 126 }, duration: 1.1, ease: 'power2.inOut' }, .1)
+    .fromTo('.pr__in', { attr: { x2: 0, y2: 152 } }, { attr: { x2: CX, y2: CY }, duration: 1.1, ease: 'power2.inOut' }, .1)
     /* 02 · 38 contenuti girati, un solo linguaggio: il prisma si accende */
     .add(stepOn(1), 1.3)
     .fromTo('.pr__cal', { opacity: 0 }, { opacity: 1, duration: .4 }, 1.3)
-    .fromTo(['.pr__body', '.pr__line', '.pr__edge'], { opacity: 0, scale: .9, transformOrigin: '50% 60%' }, { opacity: 1, scale: 1, duration: .9, stagger: .06 }, 1.3)
-    .fromTo('.pr__beam', { opacity: 0, attr: { x2: 285 } }, { opacity: .8, attr: { x2: 375 }, duration: .5, ease: 'none' }, 1.9)
+    .to('.pr__tetra', { opacity: 1, duration: .7 }, 1.2)
+    .to('.pr__shadow', { opacity: 1, duration: .7 }, 1.2)
+    .fromTo(prCore, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: 1.1 }, 1.2)
+    /* la luce lo colpisce e lui gira: un giro solo, che si posa (poi continua piano da solo) */
+    .fromTo(prSpin, { rotationY: 0 }, { rotationY: 360, duration: 2.6, ease: 'expo.out' }, 1.2)
     /* 03 · 1 editoriale, 12 short, 25 micro: i raggi si separano */
     .add(stepOn(2), 2.5)
     .set('.pr__rays', { opacity: 1 }, 2.5)
+    .to('.pr__fans', { opacity: 1, duration: 1.4, ease: 'power2.out' }, 3.1)
     .to(rays.filter(l => l.dataset.g === '1'), { attr: { x2: (i, el) => +el.dataset.x, y2: (i, el) => +el.dataset.y }, duration: 1 }, 2.5)
     .fromTo('.pr__l--1', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5 }, 2.75)
     .add(() => countUp(nums[0], 1, .3), 2.75)
@@ -759,14 +793,16 @@ function sysPlay() {
     .to({}, { duration: 1.6 })
   /* le tacche dentro la timeline: se si esce a metà si fermano con lei */
   ticks.forEach((t, k) => {
-    sysTl.add(() => t.classList.add('is-shot'), 1.4 + k * .018)
+    /* ogni raggio che esce riempie le sue caselle: 1 editoriale, 12 short, 25 micro */
+    const g = k < 1 ? 1 : k < 13 ? 2 : 3
+    sysTl.add(() => t.classList.add('is-shot', `g${g}`), g === 1 ? 2.8 : g === 2 ? 3.25 + (k - 1) * .05 : 3.7 + (k - 13) * .032)
     sysTl.add(() => t.classList.add(k < 14 ? 'is-rdy' : 'is-res'), 4.7 + (k < 14 ? k : 14 + (k - 14) * .5) * .034)
   })
 }
 function sysReset() { sysEmpty(); sysSeen = false }
 let edgeLoop = null
-function prismOn() { if (reduced) return; edgeLoop ??= gsap.timeline({ repeat: -1, yoyo: true }).to('#prEdge', { attr: { x1: 198, x2: 362 }, duration: 3.4, ease: 'sine.inOut' }, 0).to('.pr__warm', { scale: 1.06, transformOrigin: '50% 50%', duration: 3.4, ease: 'sine.inOut' }, 0); edgeLoop.play(); sysLoop?.play() }
-function prismOff() { edgeLoop?.pause(); sysLoop?.pause() }
+function prismOn() { if (reduced) return; edgeLoop ??= gsap.timeline({ repeat: -1, yoyo: true }).to('.pr__warm', { scale: 1.06, transformOrigin: '50% 50%', duration: 3.4, ease: 'sine.inOut' }, 0); edgeLoop.play(); sysLoop?.play(); prism.classList.add('is-live') }
+function prismOff() { edgeLoop?.pause(); sysLoop?.pause(); prism.classList.remove('is-live') }
 sysEmpty()
 
 const views = $$('[data-v]')
