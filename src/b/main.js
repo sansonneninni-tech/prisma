@@ -108,22 +108,12 @@ function slide(el, from, to, dur, easing = EIO) {
 /* i contenuti salgono di poco e compaiono, uno dopo l'altro; si somma ai transform che hanno già */
 function rise(kids, { y = 24, at = .38, each = .04, dur = .7, fade = true } = {}) {
   if (reduced || !kids.length) return
-  const an = []
   kids.forEach((k, i) => {
     const o = { duration: ms(dur), delay: ms(at + i * each), easing: EOUT, fill: 'backwards' }
     /* translate (non transform): si somma da solo ai transform esistenti e resta sul compositore */
-    an.push(k.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], o))
-    if (fade) an.push(k.animate([{ opacity: 0 }, {}], o))
+    k.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], o)
+    if (fade) k.animate([{ opacity: 0 }, {}], o)
   })
-  setTimeout(() => settle(an, kids), ms(at + kids.length * each + dur) + 500)
-}
-/* a entrata finita nessun contenuto resta nascosto o spostato: un'entrata rimasta a metà (interrotta, ferma)
-   si chiude qui, e i contenuti si ridipingono una volta, a pagina ferma, così nessuno resta invisibile sullo schermo */
-function settle(an, kids) {
-  an.forEach(a => { if (a.playState !== 'finished' && a.playState !== 'idle') try { a.finish() } catch { a.cancel() } })
-  const nudge = kids.filter(k => !k.style.opacity)
-  nudge.forEach(k => { k.style.opacity = '.999' })
-  requestAnimationFrame(() => requestAnimationFrame(() => nudge.forEach(k => { if (k.style.opacity === '0.999') k.style.removeProperty('opacity') })))
 }
 /* finestre a tutto schermo: entrano dal basso ed escono verso il basso */
 function sheetIn(el, kids) {
@@ -826,11 +816,23 @@ function pgLayout() {
 }
 pgLayout()
 stMQ.addEventListener('change', () => { if (!busy) pgLayout() })
+/* Un contenuto da scorrere c'è solo se qualcosa resta davvero fuori: pochi pixel di margine in fondo (meno di SLACK)
+   non contano, altrimenti il primo gesto sposterebbe la pagina di pochi pixel invece di cambiarla */
+const SLACK = 24
+function tall(e) {
+  const over = e.scrollHeight - e.clientHeight
+  if (over >= SLACK) return true
+  if (over <= 2) return false
+  const top = e.getBoundingClientRect().top + e.clientTop - e.scrollTop
+  return Math.max(...[...e.children].map(c => c.getBoundingClientRect().bottom)) - top > e.clientHeight + 2
+}
 /* la parte che scorre davvero, se il contenuto non sta in una schermata (schermi molto bassi, una riga aperta) */
 function scroller(i = cur) {
   const e = pgEl(i) || $('.scrl', views[i])
-  return e && e.scrollHeight > e.clientHeight + 2 ? e : null
+  return e && tall(e) ? e : null
 }
+/* arrivando dal basso un contenuto lungo si mostra dalla fine; uno che sta (quasi) in una schermata dall'inizio */
+const enterAt = (e, dir) => { e.scrollTop = dir > 0 || !tall(e) ? 0 : e.scrollHeight }
 const atEdge = (sc, dir) => (dir > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 1)
 const KIDS = '.band, .one > *, .fp__pv, .sys__txt > *, .pr, .st__img, .st__txt > *, .st__ct > *'
 const kidsOf = (r) => [...r.querySelectorAll(KIDS)].filter(e => e.getClientRects().length)
@@ -863,7 +865,7 @@ async function run(f) {
 async function stepTo(i, k, dir) {
   const p = PG[i], a = p.el[pgAt[i]], b = p.el[k]
   pgAt[i] = k
-  b.scrollTop = dir > 0 ? 0 : b.scrollHeight
+  enterAt(b, dir)
   if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur()
   b.classList.add('is-mv')
   /* il racconto del sistema si ferma mentre la pagina scorre via (niente lavoro sotto l'animazione) */
@@ -889,7 +891,7 @@ function chapter(i, dir, k) {
   if (i !== 2) prismOff()
   if (from === 2) { sysTl?.pause(); sysLoop?.pause() }
   if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur()
-  const sc = pgEl(i) || $('.scrl', b); if (sc) sc.scrollTop = dir > 0 ? 0 : sc.scrollHeight
+  const sc = pgEl(i) || $('.scrl', b); if (sc) enterAt(sc, dir)
   const done = () => {
     a.classList.remove('is-on'); b.classList.remove('is-in'); b.classList.add('is-on')
     /* il lavoro della pagina nuova parte al fotogramma dopo, non nello stesso della fine animazione */
@@ -995,8 +997,11 @@ addEventListener('wheel', (e) => {
 let tch = null
 addEventListener('touchstart', (e) => {
   tch = null
-  /* con la tastiera aperta il dito fa quello che fa sempre; sopra un campo chiuso il gesto cambia pagina come altrove */
-  if (e.touches.length !== 1 || !free() || document.activeElement?.matches?.('input, textarea, select')) return
+  if (e.touches.length !== 1 || !free()) return
+  /* dentro il campo che si sta scrivendo il dito fa quello che fa sempre; fuori dal campo lo lascia
+     (la tastiera si chiude) e il gesto cambia pagina come altrove: chi ha chiuso la tastiera non resta fermo sul modulo */
+  const f = document.activeElement
+  if (f?.matches?.('input, textarea, select')) { if ((f.closest('label') || f).contains(e.target)) return; f.blur() }
   const t = e.touches[0], sc = scroller(), own = sc && sc.contains(e.target) ? sc : null
   /* i bordi si guardano quando il dito si posa: su iPhone il contenuto rimbalza oltre il bordo e scrollTop
      cambia anche se non c'è più niente da scorrere, quindi alla fine del gesto non si può più capire */
