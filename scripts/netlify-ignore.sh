@@ -13,6 +13,8 @@ PREV="${CACHED_COMMIT_REF:-}"
 CUR="${COMMIT_REF:-HEAD}"
 # primo deploy o storia non disponibile: costruisci
 if [ -z "$PREV" ] || ! git cat-file -e "$PREV" 2>/dev/null; then exit 1; fi
+# build senza cache: Netlify mette CACHED_COMMIT_REF uguale a COMMIT_REF, quindi il diff sarebbe vuoto: costruisci
+if [ "$(git rev-parse "$PREV" 2>/dev/null)" = "$(git rev-parse "$CUR" 2>/dev/null)" ]; then exit 1; fi
 COMUNI="scripts/netlify-build.sh"
 NE="ninni-ernesto/packages ninni-ernesto/dati ninni-ernesto/assets ninni-ernesto/package.json ninni-ernesto/package-lock.json ninni-ernesto/tsconfig.base.json"
 case "${SITE_NAME:-}" in
