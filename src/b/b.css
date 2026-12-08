@@ -266,7 +266,7 @@ body.is-pl .pos { visibility: hidden; }
 
 /* 2 · sistema contenuti */
 .fp--sys {
-  display: grid; grid-template-columns: minmax(280px, .78fr) minmax(0, 1.5fr); gap: clamp(28px, 4.5vw, 80px);
+  display: grid; grid-template-columns: minmax(270px, .62fr) minmax(0, 1.6fr); gap: clamp(28px, 4vw, 72px);
   align-items: center; align-content: safe center;
 }
 .sys__txt { display: grid; gap: clamp(10px, 1.7vh, 16px); align-content: center; min-width: 0; }
@@ -303,19 +303,31 @@ body.is-pl .pos { visibility: hidden; }
 .sys__res { color: var(--ink-3); text-transform: none; letter-spacing: .02em; font-size: var(--t-s); text-wrap: balance; }
 
 /* il prisma 2D: stesso segno del triangolo di prisma-386 */
-.pr { position: relative; width: 100%; max-width: calc(min(46vh, 400px) * 700 / 300); justify-self: end; padding-bottom: 54px; }
+.pr { position: relative; width: 100%; max-width: calc(min(54vh, 520px) * 700 / 300); justify-self: end; padding-bottom: 54px; }
 .pr__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .pr__svg line, .pr__svg polygon { vector-effect: non-scaling-stroke; }
 .pr__in { stroke-width: 1.2; stroke-linecap: round; }
 .pr__rays line { stroke-width: 1.2; stroke-linecap: round; }
-.pr__beam { stroke: #0B0A0A; stroke-width: 1.2; opacity: .8; }
-.pr__line { fill: none; stroke: #A29990; stroke-width: 1.2; stroke-linejoin: round; }
-.pr__edge { fill: none; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+/* il prisma in tre dimensioni: stesso tetraedro dell'apertura. Sta sopra il disegno, nel punto dove la luce entra e si divide */
+.pr__st { position: absolute; inset: 0 0 54px; pointer-events: none; }
+.pr__tetra { --s: 30%; position: absolute; left: 47.143%; top: 44.667%; width: var(--s); height: auto; aspect-ratio: 1; margin: calc(var(--s) * -.56) 0 0 calc(var(--s) * -.5); perspective: 1100px; z-index: 2; }
+.pr__tetra .tetra__in { animation: tSpin 26s linear infinite; animation-play-state: paused; }
+.pr__tetra .tetra__sp { animation: none; }
+.pr.is-live .pr__tetra .tetra__in { animation-play-state: running; }
+/* le facce prendono più luce che nell'apertura: qui il prisma è il soggetto */
+.pr__tetra .tf { background: linear-gradient(200deg, rgba(248, 184, 80, .34) 0%, rgba(232, 114, 42, .2) 55%, rgba(198, 60, 17, .3) 100%); }
+.pr__tetra .tf:nth-child(2) { background: linear-gradient(150deg, rgba(244, 164, 54, .2) 0%, rgba(198, 60, 17, .3) 100%); }
+.pr__tetra .tf:nth-child(3) { background: linear-gradient(240deg, rgba(250, 200, 110, .24) 0%, rgba(232, 114, 42, .22) 100%); }
+.pr__tetra .tf:nth-child(4) { background: linear-gradient(180deg, rgba(232, 114, 42, .2) 0%, rgba(198, 60, 17, .24) 100%); }
+/* il cuore del prisma: dove la giornata diventa contenuti */
+.pr__core { position: absolute; left: 47.143%; top: 44.667%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%; background: radial-gradient(circle, rgba(253, 185, 22, .5) 0%, rgba(240, 120, 18, .22) 26%, rgba(240, 120, 18, 0) 62%); z-index: 1; will-change: opacity, transform; }
+.pr__shadow { position: absolute; left: 47.143%; top: 44.667%; width: 26%; height: 4%; margin: 17% 0 0 -13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(120, 40, 8, .2), rgba(120, 40, 8, 0)); }
+.pr__fans polygon { stroke: none; }
 .pr__pulse { position: absolute; left: 0; top: 0; right: 0; height: 0; pointer-events: none; }
 .pr__pulse i { position: absolute; left: -2.4px; top: -2.4px; width: 4.8px; height: 4.8px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
 .pr__pulse i.is-in { left: -3px; top: -3px; width: 6px; height: 6px; background: #0B0A0A; }
 .pr__src { position: absolute; left: 0; top: calc((100% - 54px) * .507); transform: translateY(8px); display: flex; align-items: baseline; gap: 6px; }
-.pr__src b, .pr__l b { font-size: clamp(17px, 1.6vw, 24px); line-height: 1; font-weight: 600; font-variation-settings: 'wdth' 62; font-variant-numeric: tabular-nums; }
+.pr__src b, .pr__l b { font-size: clamp(20px, 2.2vw, 38px); line-height: 1; font-weight: 600; font-variation-settings: 'wdth' 62; font-variant-numeric: tabular-nums; }
 .pr__src span, .pr__l span, .pr__calk { font-size: var(--t-xs); letter-spacing: .07em; text-transform: uppercase; font-variation-settings: 'wdth' 112; font-weight: 500; }
 .pr__lb { position: absolute; inset: 0 0 54px; pointer-events: none; }
 /* etichette a fine raggio: la posizione la calcola main.js (fitRays), i raggi finiscono prima */
@@ -324,7 +336,8 @@ body.is-pl .pos { visibility: hidden; }
 .pr__cal { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 8px; }
 .pr__ticks { display: grid; grid-template-columns: repeat(38, 1fr); gap: 3px; height: 14px; }
 .pr__ticks i { display: block; border: 1px solid var(--line); background: transparent; transition: background .45s var(--out), border-color .45s var(--out); }
-.pr__ticks i.is-shot { border-color: rgba(11, 10, 10, .6); }
+.pr__ticks i.is-shot { border-color: var(--c, rgba(11, 10, 10, .6)); background: color-mix(in srgb, var(--c, transparent) 26%, transparent); }
+.pr__ticks i.g1 { --c: #C63C11; } .pr__ticks i.g2 { --c: #E2661C; } .pr__ticks i.g3 { --c: #F2A42E; }
 .pr__ticks i.is-rdy { background: var(--ink); border-color: var(--ink); }
 .pr__ticks i.is-res { border-color: #C9581A; background: rgba(240, 120, 18, .14); }
 .pr__calk { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
@@ -658,7 +671,7 @@ body.is-cs .hd { color: var(--ink); }
   .sys__h, .one__h { font-size: 34px; }
   .pr__src b, .pr__l b { font-size: 16px; }
   .pr { padding-bottom: 48px; }
-  .pr__lb { bottom: 48px; }
+  .pr__lb, .pr__st { bottom: 48px; }
   .pr__ticks { gap: 2px; height: 11px; }
   .stp__i { grid-template-columns: 22px 5.2em 1fr; gap: 8px; }
   .stp__v { font-size: 18px; }
@@ -937,7 +950,7 @@ body.is-cs .hd__nav a:hover::after, body.is-pl .hd__nav a:hover::after { transfo
 }
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 600px) {
   .pr { padding-bottom: 36px; }
-  .pr__lb { bottom: 36px; }
+  .pr__lb, .pr__st { bottom: 36px; }
   .st.is-split .st__q, .st.is-split .st__chips span, .st.is-split .st__f .btn { min-height: 38px; }
   .st.is-split .st__row { grid-template-columns: 1fr 1fr; gap: 14px; }
   /* telefono molto basso: il messaggio e Invia sulla stessa riga, la foto della prima pagina un po' più bassa */

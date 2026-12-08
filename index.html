@@ -178,7 +178,7 @@
               <li class="stp__i"><span class="stp__n">04</span><b class="stp__v">14 <i>+ 24</i></b><span class="stp__l" data-i18n="st.4">pronti da pubblicare, in riserva per 12 mesi</span></li>
             </ol>
             <div class="sys__row">
-              <a class="btn" href="#studio" data-go="3" data-ask="sistema"><span data-i18n="sys.ask">Chiedi il sistema</span> →</a>
+              <a class="btn" href="#studio" data-go="3" data-ask="sistema"><span data-i18n="sys.ask">Chiedi</span> →</a>
             </div>
             <a class="sys__case" href="#isabella" data-case><span data-i18n="sys.case">Il sistema applicato: caso Isabella Pistillo</span>&nbsp;→</a>
             <p class="sys__res" data-i18n="sys.res">La riserva si attiva quando serve: +3&nbsp;brevi&nbsp;· +3&nbsp;brevi e&nbsp;5&nbsp;micro&nbsp;· tutti&nbsp;i&nbsp;24.</p>
@@ -190,39 +190,43 @@
                 <radialGradient id="prWarm" cx="330" cy="140" r="220" gradientUnits="userSpaceOnUse">
                   <stop offset="0" stop-color="#EE8A4A" stop-opacity=".18" /><stop offset="1" stop-color="#EE8A4A" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="prFill" cx="330" cy="142.7" r="95" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#F07812" stop-opacity="0" /><stop offset="1" stop-color="#F07812" stop-opacity=".34" />
-                </radialGradient>
-                <linearGradient id="prEdge" gradientUnits="userSpaceOnUse" x1="248" y1="190" x2="412" y2="48">
-                  <stop offset="0" stop-color="#C63C11" /><stop offset=".55" stop-color="#F07812" /><stop offset="1" stop-color="#FDB916" />
+                <linearGradient id="prFan2" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="700" y2="0">
+                  <stop offset="0" stop-color="#E2661C" stop-opacity=".0" /><stop offset=".18" stop-color="#E2661C" stop-opacity=".16" /><stop offset="1" stop-color="#E2661C" stop-opacity=".03" />
                 </linearGradient>
-                <linearGradient id="prIn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="285" y2="0">
+                <linearGradient id="prFan3" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="700" y2="0">
+                  <stop offset="0" stop-color="#F2A42E" stop-opacity=".0" /><stop offset=".18" stop-color="#F2A42E" stop-opacity=".2" /><stop offset="1" stop-color="#F2A42E" stop-opacity=".04" />
+                </linearGradient>
+                <linearGradient id="prIn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="330" y2="0">
                   <stop offset="0" stop-color="#0B0A0A" stop-opacity="0" /><stop offset=".45" stop-color="#0B0A0A" stop-opacity=".5" /><stop offset="1" stop-color="#0B0A0A" />
                 </linearGradient>
-                <linearGradient id="prFade" gradientUnits="userSpaceOnUse" x1="375" y1="0" x2="700" y2="0">
+                <linearGradient id="prFade" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="700" y2="0">
                   <stop offset="0" stop-color="#fff" /><stop offset=".8" stop-color="#fff" stop-opacity=".9" /><stop offset="1" stop-color="#fff" stop-opacity=".3" />
                 </linearGradient>
-                <mask id="prMask" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="300"><rect x="375" y="0" width="325" height="300" fill="url(#prFade)" /></mask>
+                <mask id="prMask" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="300"><rect x="330" y="0" width="370" height="300" fill="url(#prFade)" /></mask>
               </defs>
               <circle class="pr__warm" cx="330" cy="140" r="220" fill="url(#prWarm)" />
-              <line class="pr__in" x1="0" y1="152" x2="285" y2="126" stroke="url(#prIn)" />
+              <line class="pr__in" x1="0" y1="152" x2="330" y2="134" stroke="url(#prIn)" />
+              <g class="pr__fans" mask="url(#prMask)"><polygon data-g="2" fill="url(#prFan2)" /><polygon data-g="3" fill="url(#prFan3)" /></g>
               <g class="pr__rays" mask="url(#prMask)">
-                <line data-g="1" x1="375" y1="126" x2="700" y2="40" stroke="#C63C11" />
-                <line data-g="2" x1="375" y1="126" x2="700" y2="114" stroke="#DC5A1A" />
-                <line data-g="2" x1="375" y1="126" x2="700" y2="130" stroke="#E2661C" />
-                <line data-g="2" x1="375" y1="126" x2="700" y2="146" stroke="#E8722A" />
-                <line data-g="3" x1="375" y1="126" x2="700" y2="204" stroke="#EE8A26" />
-                <line data-g="3" x1="375" y1="126" x2="700" y2="218" stroke="#F09A2A" />
-                <line data-g="3" x1="375" y1="126" x2="700" y2="232" stroke="#F2A42E" />
-                <line data-g="3" x1="375" y1="126" x2="700" y2="246" stroke="#F4AE33" />
-                <line data-g="3" x1="375" y1="126" x2="700" y2="260" stroke="#F6B83A" />
+                <line data-g="1" x1="330" y1="134" x2="700" y2="40" stroke="#C63C11" />
+                <line data-g="2" x1="330" y1="134" x2="700" y2="114" stroke="#DC5A1A" />
+                <line data-g="2" x1="330" y1="134" x2="700" y2="130" stroke="#E2661C" />
+                <line data-g="2" x1="330" y1="134" x2="700" y2="146" stroke="#E8722A" />
+                <line data-g="3" x1="330" y1="134" x2="700" y2="204" stroke="#EE8A26" />
+                <line data-g="3" x1="330" y1="134" x2="700" y2="218" stroke="#F09A2A" />
+                <line data-g="3" x1="330" y1="134" x2="700" y2="232" stroke="#F2A42E" />
+                <line data-g="3" x1="330" y1="134" x2="700" y2="246" stroke="#F4AE33" />
+                <line data-g="3" x1="330" y1="134" x2="700" y2="260" stroke="#F6B83A" />
               </g>
-              <polygon class="pr__body" points="330,48 412,190 248,190" fill="url(#prFill)" />
-              <polygon class="pr__line" points="330,48 412,190 248,190" />
-              <line class="pr__beam" x1="285" y1="126" x2="375" y2="126" />
-              <polygon class="pr__edge" points="330,48 412,190 248,190" stroke="url(#prEdge)" />
-              <g class="pr__dots"></g>
             </svg>
+            <!-- il prisma: lo stesso tetraedro dell'apertura, in tre dimensioni, che gira piano -->
+            <div class="pr__st" aria-hidden="true">
+              <i class="pr__shadow"></i>
+              <i class="pr__core"></i>
+              <div class="tetra pr__tetra" data-pr-tetra><div class="tetra__in"><div class="tetra__sp">
+                <div class="tf"><i class="tf__sh"></i></div><div class="tf"><i class="tf__sh"></i></div><div class="tf"><i class="tf__sh"></i></div><div class="tf"><i class="tf__sh"></i></div>
+              </div></div></div>
+            </div>
             <p class="pr__src"><b>1</b> <span data-i18n="pr.src">giornata</span></p>
             <ol class="pr__lb">
               <li class="pr__l pr__l--1"><b data-n="1">1</b> <span data-i18n="pr.1">editoriale</span></li>
