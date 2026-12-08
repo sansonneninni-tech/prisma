@@ -272,7 +272,7 @@ body.is-pl .pos { visibility: hidden; }
 .sys__txt { display: grid; gap: clamp(10px, 1.7vh, 16px); align-content: center; min-width: 0; }
 .sys__k { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
 .sys__k span:first-child { display: inline; }
-.sys__k span:last-child::before { content: ''; display: inline-block; width: 9px; height: 8px; background: var(--tri) center / contain no-repeat; margin-right: 7px; vertical-align: 0; }
+.sys__k span:first-child::before { content: ''; display: inline-block; width: 9px; height: 8px; background: var(--tri) center / contain no-repeat; margin-right: 7px; vertical-align: 0; }
 .sys__h {
   font-size: clamp(30px, 3.9vw, 62px); line-height: .92; font-weight: 600; text-transform: uppercase;
   font-variation-settings: 'wdth' 62; letter-spacing: -.005em;
@@ -736,7 +736,6 @@ body.is-cs .hd { color: var(--ink); }
 
 /* telefono basso: il pannello del sistema sta in una schermata */
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 760px) {
-  .sys__res, .sys__lead { display: none; }
   .fp--sys { gap: 8px; }
   .pr { margin: 0; }
   .stp__i { padding: 5px 0; }
