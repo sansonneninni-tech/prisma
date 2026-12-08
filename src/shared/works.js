@@ -39,9 +39,10 @@ export const euro = (n, lang) => {
 }
 
 export function wireContacts(root = document) {
-  root.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${CONTATTI.whatsapp}` })
+  root.querySelectorAll('[data-wa]').forEach(a => { const w = CONTATTI.whatsapp[+a.dataset.wa || 0]; a.href = `https://wa.me/${w.numero}`; a.title = `${w.nome} · ${w.label}` })
   root.querySelectorAll('[data-mail]').forEach(a => { a.href = `mailto:${CONTATTI.email}`; if (!a.textContent.trim()) a.textContent = CONTATTI.email })
   root.querySelectorAll('[data-ig]').forEach(a => { a.href = `https://instagram.com/${CONTATTI.instagram}`; if (!a.textContent.trim()) a.textContent = `@${CONTATTI.instagram}` })
+  root.querySelectorAll('[data-foto]').forEach(a => { a.href = CONTATTI.sitoFoto })
   root.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear() })
 }
 
@@ -72,12 +73,16 @@ export function wireForm(form, { ok, err }) {
   if (!form) return
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
-    const out = form.querySelector('[data-form-out]')
+    const out = form.querySelector('[data-form-out]'), btn = form.querySelector('[type="submit"]')
+    if (btn?.disabled) return
+    /* se l'invio non va, quello che è stato scritto resta nel modulo */
+    if (btn) btn.disabled = true
+    if (out) { out.textContent = ''; delete out.dataset.k }
     try {
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
       if (!r.ok) throw new Error(r.status)
       form.reset(); if (out) out.textContent = ok()
-    } catch { if (out) out.textContent = err() }
+    } catch { if (out) out.textContent = err() } finally { if (btn) btn.disabled = false }
   })
 }
 

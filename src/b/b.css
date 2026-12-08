@@ -164,6 +164,11 @@ body.is-pl .pos { visibility: hidden; }
 :is(.v.is-on, .v.is-in) .is-split > :is(.pg.is-cur, .pg.is-mv) { visibility: visible; }
 .v { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: var(--bg); }
 .v.is-on, .v.is-in { visibility: visible; }
+/* Dentro una schermata (o pagina) nascosta ogni elemento è nascosto dalla sua regola, non solo per eredità.
+   Quando la schermata compare la regola smette di valere e il browser ricalcola lo stile di ogni elemento:
+   i contenuti che stanno per entrare con la loro animazione non tengono un "nascosto" vecchio
+   (Chrome aggiorna l'eredità di visibility per una scorciatoia che gli elementi animati possono perdere). */
+.v:not(.is-on, .is-in) *, .is-split > .pg:not(.is-cur, .is-mv) * { visibility: hidden; }
 .v.is-in { z-index: 5; }
 /* la pagina davanti resta sul suo strato: a fine passaggio non si ridipinge */
 .v.is-on, .v.is-in { will-change: transform; }
@@ -394,7 +399,15 @@ body.is-pl .pos { visibility: hidden; }
 .st__foto, .st__q, .st__chips span, .st__f .btn { min-height: 38px; }
 .st__foto { min-height: 0; }
 .st__foto:hover, .st__q:hover { color: var(--red); }
-.st__quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.st__quick { display: flex; flex-wrap: wrap; gap: 6px; container-type: inline-size; }
+/* i quattro contatti: su una riga se ci stanno tutti (servono ~715px), altrimenti due per riga, mai 3 + 1 */
+@container (max-width: 739px) {
+  /* due colonne sulle stesse linee di Nome ed Email (24px tra le colonne) */
+  .st__q { flex: 0 0 calc(50% - 12px); }
+  .st__q:nth-child(odd) { margin-right: 18px; }
+}
+/* colonna stretta (finestre piccole): come sul telefono, i due WhatsApp affiancati, email e Instagram a tutta riga */
+@container (max-width: 519px) { .st__q[data-mail], .st__q[data-ig] { flex-basis: 100%; margin-right: 0; } }
 .st__q { display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid var(--ink); text-transform: uppercase; letter-spacing: .07em; font-size: var(--t-xs); font-variation-settings: 'wdth' 112; font-weight: 500; transition: background .25s, color .25s; }
 .st__q:hover { background: var(--ink); color: var(--bg); }
 .st__f { display: grid; gap: 24px; margin-top: 6px; }
@@ -418,6 +431,32 @@ body.is-pl .pos { visibility: hidden; }
 .st__out { color: var(--ink-2); text-transform: none; letter-spacing: .01em; }
 .st__out:empty { display: none; }
 .st__ft { grid-column: 1 / -1; color: var(--ink-3); position: absolute; left: 50%; bottom: var(--pad); transform: translateX(-50%); white-space: nowrap; }
+/* computer: la foto fa da cornice. Etichette alla sua cima; nella colonna di mezzo i clienti e il link alla
+   fotografia chiudono al suo piede. La foto resta almeno 4:5 e si allunga se il testo accanto è più alto
+   (al massimo poco oltre 2:3, di più taglierebbe le persone); sugli schermi molto larghi non supera 400px
+   di larghezza, così tra le persone e i loghi non resta un vuoto. I contatti sono un blocco unico dall'alto:
+   tra i contatti diretti e il modulo lo spazio cresce al massimo di 40px (così Invia arriva al piede della foto
+   quando la differenza è piccola); sugli schermi grandi il modulo finisce più in alto della foto */
+.st:not(.is-split) { align-items: stretch; }
+.st:not(.is-split) .st__about {
+  align-self: start; container-type: inline-size;
+  grid-template-columns: minmax(0, min(calc(50% - clamp(16px, 2vw, 32px) / 2), 400px)) minmax(0, 1fr);
+}
+.st:not(.is-split) .st__img { align-self: stretch; width: 100%; max-height: calc(min((100cqw - clamp(16px, 2vw, 32px)) / 2, 400px) * 1.55); }
+.st:not(.is-split) .st__logos { margin-top: auto; }
+.st:not(.is-split) .st__ct { --g: 22px; gap: var(--g); }
+.st:not(.is-split) .st__ct::before { content: ''; order: 1; flex: 1 1 0; max-height: 40px; margin-top: calc(-1 * var(--g)); }
+.st:not(.is-split) .st__ct > .st__f, .st:not(.is-split) .st__ct > .st__ft { order: 2; }
+.st:not(.is-split) .st__f { margin-top: 0; }
+/* colonna di mezzo stretta (finestre piccole): il link alla fotografia resta nella sua colonna */
+@container (max-width: 560px) { .st__foto { letter-spacing: .04em; } }
+/* finestre basse: spazi più stretti, così lo Studio sta in una schermata anche con quattro contatti */
+@media (max-height: 700px) {
+  .st:not(.is-split) .st__txt { gap: 16px; }
+  .st:not(.is-split) .st__ct { --g: 16px; }
+  .st:not(.is-split) :is(.st__f, .st__row) { gap: 16px; }
+  .v--st { padding-top: calc(var(--hd) + 12px); }
+}
 
 /* ============ Scheda del lavoro (lettore integrato) ============ */
 .pl {
@@ -675,7 +714,7 @@ body.is-cs .hd { color: var(--ink); }
   .st__row { grid-template-columns: 1fr; gap: 12px; }
   .st__quick { display: grid; grid-template-columns: 1fr 1fr; }
   .st__q { padding: 10px 12px; text-align: center; }
-  .st__q[data-mail] { grid-column: 1 / -1; order: 3; }
+  .st__q[data-mail], .st__q[data-ig] { grid-column: 1 / -1; order: 3; }
   .st__chips { display: grid; grid-template-columns: 1fr 1fr; }
   .st__chips label { display: block; }
   .st__chips span { display: flex; width: 100%; justify-content: center; text-align: center; padding: 10px 8px; }
@@ -731,6 +770,7 @@ body.is-cs .hd { color: var(--ink); }
   .hd__nav a, .hd__lang button { font-size: 10px; letter-spacing: .04em; }
   .pr__l b { font-size: 14px; }
   .pr__l span { letter-spacing: .04em; }
+  .st__q { font-size: 10px; letter-spacing: .04em; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
 }
 
 /* dita, non mouse: zone tattili di almeno 40px su ogni schermo touch */
@@ -889,6 +929,8 @@ body.is-cs .hd__nav a:hover::after, body.is-pl .hd__nav a:hover::after { transfo
   .stp__i { padding: 3px 0; }
   .st.is-split .st__img { min-height: 150px; }
   .st.is-split > .pg { padding-top: calc(var(--hd) + 10px); padding-bottom: calc(14px + var(--sab)); gap: 12px; }
+  /* tre righe di contatti: Nome ed Email stanno affiancati */
+  .st.is-split .st__row { grid-template-columns: 1fr 1fr; gap: 14px; }
   .st.is-split .st__f { gap: 10px; }
   .st.is-split .st__fld textarea { height: 2.8em; }
   .st.is-split .st__ppl li { padding: 5px 0; }
@@ -898,6 +940,13 @@ body.is-cs .hd__nav a:hover::after, body.is-pl .hd__nav a:hover::after { transfo
   .pr__lb { bottom: 36px; }
   .st.is-split .st__q, .st.is-split .st__chips span, .st.is-split .st__f .btn { min-height: 38px; }
   .st.is-split .st__row { grid-template-columns: 1fr 1fr; gap: 14px; }
+  /* telefono molto basso: il messaggio e Invia sulla stessa riga, la foto della prima pagina un po' più bassa */
+  .st.is-split .st__f { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  .st.is-split .st__row, .st.is-split .st__f > fieldset { grid-column: 1 / -1; }
+  .st.is-split .st__end { display: contents; }
+  .st.is-split .st__end .btn { align-self: end; flex: none; }
+  .st.is-split .st__out { grid-column: 1 / -1; }
+  .st.is-split .st__img { min-height: 140px; }
 }
 /* loghi su una griglia: righe ordinate, niente logo solo agli estremi */
 .st__logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: start; }
@@ -919,4 +968,14 @@ body.is-cs .hd__nav a:hover::after, body.is-pl .hd__nav a:hover::after { transfo
   .st.is-split .st__ft { display: none; }
   .st.is-split .st__q, .st.is-split .st__chips span, .st.is-split .st__f .btn { min-height: 36px; }
   .fp--sys { padding-top: 8px; padding-bottom: calc(28px + var(--sab)); }
+  /* quattro contatti su due righe: il messaggio e Invia stanno sulla stessa riga, Invia al piede del campo */
+  .st.is-split .st__f { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .st.is-split .st__row, .st.is-split .st__f > fieldset { grid-column: 1 / -1; }
+  .st.is-split .st__end { display: contents; }
+  .st.is-split .st__end .btn { align-self: end; }
+  .st.is-split .st__out { grid-column: 1 / -1; }
+  /* la prima pagina dello Studio: righe più strette (c'è anche il link alla fotografia) */
+  .st.is-split .st__ppl li { padding: 5px 0; }
+  .st.is-split .st__logos { gap: 4px 14px; }
+  .st.is-split .st__txt { gap: 8px; }
 }

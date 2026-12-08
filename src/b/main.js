@@ -48,7 +48,7 @@ const EN = {
   'ask': 'Ask', 'ex': 'Watch an example', 'pv.k': 'Example',
   'f.note': 'Prices on request: the quote follows the brief.',
   's.h': 'Two people,<br />from&nbsp;brief to export.', 's.alt': 'Ninni and Ernesto, PRISMA',
-  's.team': 'Studio · Puglia', 's.ninni': 'Direction, edit, colour', 's.ernesto': 'Production and clients',
+  's.team': 'Studio · Puglia', 's.ninni': 'Direction, edit, colour', 's.ernesto': 'Production and clients', 's.foto': 'Photography · Ninni &amp; Ernesto',
   's.direct': 'Contacts', 's.clients': 'Clients', 's.name': 'Name', 's.fmt': 'What you need', 's.msg': 'The project, in two lines', 's.send': 'Send',
   's.ok': 'Got it. We’ll reply soon.', 's.err': 'Something went wrong. Write us on WhatsApp.',
   'all': 'All', 'w.one': 'work', 'w.many': 'works', 'pl.back': 'All work', 'pl.close': 'Close', 'pl.dl': 'Download original', 'pl.case': 'Open the case', 'drive': 'Watch on Drive',
@@ -107,7 +107,7 @@ function slide(el, from, to, dur, easing = EIO) {
 }
 /* i contenuti salgono di poco e compaiono, uno dopo l'altro; si somma ai transform che hanno già */
 function rise(kids, { y = 24, at = .38, each = .04, dur = .7, fade = true } = {}) {
-  if (reduced) return
+  if (reduced || !kids.length) return
   kids.forEach((k, i) => {
     const o = { duration: ms(dur), delay: ms(at + i * each), easing: EOUT, fill: 'backwards' }
     /* translate (non transform): si somma da solo ai transform esistenti e resta sul compositore */
@@ -816,11 +816,23 @@ function pgLayout() {
 }
 pgLayout()
 stMQ.addEventListener('change', () => { if (!busy) pgLayout() })
+/* Un contenuto da scorrere c'è solo se qualcosa resta davvero fuori: pochi pixel di margine in fondo (meno di SLACK)
+   non contano, altrimenti il primo gesto sposterebbe la pagina di pochi pixel invece di cambiarla */
+const SLACK = 24
+function tall(e) {
+  const over = e.scrollHeight - e.clientHeight
+  if (over >= SLACK) return true
+  if (over <= 2) return false
+  const top = e.getBoundingClientRect().top + e.clientTop - e.scrollTop
+  return Math.max(...[...e.children].map(c => c.getBoundingClientRect().bottom)) - top > e.clientHeight + 2
+}
 /* la parte che scorre davvero, se il contenuto non sta in una schermata (schermi molto bassi, una riga aperta) */
 function scroller(i = cur) {
   const e = pgEl(i) || $('.scrl', views[i])
-  return e && e.scrollHeight > e.clientHeight + 2 ? e : null
+  return e && tall(e) ? e : null
 }
+/* arrivando dal basso un contenuto lungo si mostra dalla fine; uno che sta (quasi) in una schermata dall'inizio */
+const enterAt = (e, dir) => { e.scrollTop = dir > 0 || !tall(e) ? 0 : e.scrollHeight }
 const atEdge = (sc, dir) => (dir > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 1)
 const KIDS = '.band, .one > *, .fp__pv, .sys__txt > *, .pr, .st__img, .st__txt > *, .st__ct > *'
 const kidsOf = (r) => [...r.querySelectorAll(KIDS)].filter(e => e.getClientRects().length)
@@ -832,21 +844,28 @@ function pgEnter(i) {
   /* l'azzeramento misura il prisma: si fa a pagina ferma, quando il browser è libero */
   else if (sysSeen) { sysSeen = false; sysT = setTimeout(() => { if (!(cur === 2 && pgAt[2] === 1)) sysEmpty() }, 160) }
   pvSync()
+  askFocus()
+}
+/* arrivati da "Chiedi": sul computer si scrive subito nel modulo (sul telefono niente tastiera che salta su da sola) */
+let askF = false
+function askFocus() {
+  if (!askF) return
+  askF = false
+  if (cur === 3 && !coarse) $('[data-form] input[name="nome"]')?.focus({ preventScroll: true })
 }
 let busy = false, lockUntil = 0, queued = 0, runAt = 0
 /* un gesto nuovo che arriva mentre la pagina sta ancora arrivando non va perso: parte appena finisce */
 async function run(f) {
-  busy = true; runAt = performance.now()
+  const me = runAt = performance.now(); busy = true
   try { await f() } finally {
-    busy = false; lockUntil = performance.now() + 60
-    flushSoon()
+    if (runAt === me) { busy = false; lockUntil = performance.now() + 60; flushSoon() }
   }
 }
 /* dentro la sezione: le due pagine scorrono insieme, come un foglio solo */
 async function stepTo(i, k, dir) {
   const p = PG[i], a = p.el[pgAt[i]], b = p.el[k]
   pgAt[i] = k
-  b.scrollTop = dir > 0 ? 0 : b.scrollHeight
+  enterAt(b, dir)
   if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur()
   b.classList.add('is-mv')
   /* il racconto del sistema si ferma mentre la pagina scorre via (niente lavoro sotto l'animazione) */
@@ -872,7 +891,7 @@ function chapter(i, dir, k) {
   if (i !== 2) prismOff()
   if (from === 2) { sysTl?.pause(); sysLoop?.pause() }
   if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur()
-  const sc = pgEl(i) || $('.scrl', b); if (sc) sc.scrollTop = dir > 0 ? 0 : sc.scrollHeight
+  const sc = pgEl(i) || $('.scrl', b); if (sc) enterAt(sc, dir)
   const done = () => {
     a.classList.remove('is-on'); b.classList.remove('is-in'); b.classList.add('is-on')
     /* il lavoro della pagina nuova parte al fotogramma dopo, non nello stesso della fine animazione */
@@ -911,7 +930,10 @@ function flushSoon() {
   if (!queued) return
   qT = setTimeout(() => { if (busy) return; if (performance.now() < lockUntil) { flushSoon(); return } const d = queued; queued = 0; page(d, 'queue') }, Math.max(0, lockUntil - performance.now()) + 10)
 }
+/* un passaggio dura meno di un secondo: se dopo 2,5 s risulta ancora in corso, qualcosa non è finito e le pagine non restano bloccate */
+const unstick = () => { if (busy && performance.now() - runAt > 2500) busy = false }
 function page(dir, src = '') {
+  unstick()
   if (DBG) (window.__pg ||= []).push([Math.round(performance.now()), dir, busy, Math.round(performance.now() - runAt), cur, src])
   /* in coda solo verso la fine del passaggio: all'inizio è ancora lo stesso gesto */
   if (busy || performance.now() < lockUntil) { if (free() && performance.now() - runAt > 250) { queued = dir; if (!busy) flushSoon() } return false }
@@ -923,6 +945,7 @@ function page(dir, src = '') {
   return true
 }
 function goTo(i, k = 0) {
+  unstick()
   if (busy) return
   i = Math.max(0, Math.min(views.length - 1, i)); k = Math.min(k, pgN(i) - 1)
   if (i === cur) { if (split(i) && k !== pgAt[i]) run(() => stepTo(i, k, k > pgAt[i] ? 1 : -1)); return }
@@ -974,11 +997,17 @@ addEventListener('wheel', (e) => {
 let tch = null
 addEventListener('touchstart', (e) => {
   tch = null
-  /* con la tastiera aperta il dito fa quello che fa sempre; sopra un campo chiuso il gesto cambia pagina come altrove */
-  if (e.touches.length !== 1 || !free() || document.activeElement?.matches?.('input, textarea, select')) return
-  const t = e.touches[0], sc = scroller()
-  tch = { x: t.clientX, y: t.clientY, t: performance.now(), sc: sc && sc.contains(e.target) ? sc : null, top: sc ? sc.scrollTop : 0, axis: '', done: false }
+  if (e.touches.length !== 1 || !free()) return
+  /* dentro il campo che si sta scrivendo il dito fa quello che fa sempre; fuori dal campo lo lascia
+     (la tastiera si chiude) e il gesto cambia pagina come altrove: chi ha chiuso la tastiera non resta fermo sul modulo */
+  const f = document.activeElement
+  if (f?.matches?.('input, textarea, select')) { if ((f.closest('label') || f).contains(e.target)) return; f.blur() }
+  const t = e.touches[0], sc = scroller(), own = sc && sc.contains(e.target) ? sc : null
+  /* i bordi si guardano quando il dito si posa: su iPhone il contenuto rimbalza oltre il bordo e scrollTop
+     cambia anche se non c'è più niente da scorrere, quindi alla fine del gesto non si può più capire */
+  tch = { x: t.clientX, y: t.clientY, t: performance.now(), sc: own, top: own ? own.scrollTop : 0, up: !own || atEdge(own, -1), dn: !own || atEdge(own, 1), axis: '', done: false }
 }, { passive: true })
+const edgeOk = (s, dir) => (dir > 0 ? s.dn : s.up)
 const TH = () => Math.max(42, innerHeight * .06)
 addEventListener('touchmove', (e) => {
   if (!tch) return
@@ -986,7 +1015,8 @@ addEventListener('touchmove', (e) => {
   const t = e.touches[0], dx = t.clientX - tch.x, dy = tch.y - t.clientY
   if (!tch.axis && Math.hypot(dx, dy) > 6) tch.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x'
   if (tch.axis === 'x') return
-  if (tch.sc) return
+  /* un contenuto lungo scorre col dito; se il gesto parte dal suo bordo, verso fuori, cambia pagina come altrove */
+  if (tch.sc && !(tch.axis === 'y' && dy && edgeOk(tch, Math.sign(dy)))) return
   if (e.cancelable) e.preventDefault()
   if (!tch.done && tch.axis === 'y' && Math.abs(dy) > TH()) { tch.done = true; page(Math.sign(dy), 'move') }
 }, { passive: false })
@@ -998,7 +1028,12 @@ addEventListener('touchend', (e) => {
   /* un colpetto veloce vale come gesto anche se corto */
   const ok = Math.abs(dy) > Math.abs(dx) * 1.15 && (Math.abs(dy) > TH() * .8 || (Math.abs(dy) > 22 && dt < 260))
   if (!ok) return
-  if (s.sc && (s.sc.scrollTop !== s.top || !atEdge(s.sc, dir))) return
+  if (s.sc && !edgeOk(s, dir)) {
+    /* il gesto era per il contenuto; se il browser non l'ha fatto scorrere, lo scorre il sito: al gesto dopo si è al bordo */
+    const sc = s.sc, top = s.top
+    setTimeout(() => { if (!tch && sc.scrollTop === top) sc.scrollBy({ top: dir * sc.clientHeight * .8, behavior: reduced ? 'auto' : 'smooth' }) }, 150)
+    return
+  }
   page(dir, 'end')
 }, { passive: true })
 addEventListener('touchcancel', () => { tch = null }, { passive: true })
@@ -1018,9 +1053,9 @@ addEventListener('keydown', (e) => {
 $('[data-to-sys]').addEventListener('click', (e) => { e.preventDefault(); goTo(2, 1) })
 $$('[data-go]').forEach(a => a.addEventListener('click', (e) => {
   e.preventDefault()
-  if (a.dataset.ask) { const r = $(`[data-ask-chips] input[value="${a.dataset.ask}"]`); if (r) r.checked = true }
-  /* "Chiedi" porta dritto al modulo */
-  const go = () => nav.go(+a.dataset.go, a.dataset.ask ? 9 : 0)
+  if (a.dataset.ask) { const r = $(`[data-ask-chips] input[value="${a.dataset.ask}"]`); if (r) r.checked = true; askF = true }
+  /* "Chiedi" porta dritto al modulo (sul telefono: alla pagina del modulo) */
+  const go = () => { nav.go(+a.dataset.go, a.dataset.ask ? 9 : 0); if (cur === 3 && !busy) askFocus() }
   if (!pl.hidden) { plClose(); setTimeout(() => { if (csOpenNow()) csClose(false, go); else go() }, reduced ? 0 : 750) } else if (csOpenNow()) csClose(false, go); else go()
 }))
 addEventListener('hashchange', () => {
