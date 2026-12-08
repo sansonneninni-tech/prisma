@@ -675,7 +675,7 @@ body.is-cs .hd { color: var(--ink); }
   .st__row { grid-template-columns: 1fr; gap: 12px; }
   .st__quick { display: grid; grid-template-columns: 1fr 1fr; }
   .st__q { padding: 10px 12px; text-align: center; }
-  .st__q[data-mail] { grid-column: 1 / -1; order: 3; }
+  .st__q[data-mail], .st__q[data-ig] { grid-column: 1 / -1; order: 3; }
   .st__chips { display: grid; grid-template-columns: 1fr 1fr; }
   .st__chips label { display: block; }
   .st__chips span { display: flex; width: 100%; justify-content: center; text-align: center; padding: 10px 8px; }
@@ -731,6 +731,7 @@ body.is-cs .hd { color: var(--ink); }
   .hd__nav a, .hd__lang button { font-size: 10px; letter-spacing: .04em; }
   .pr__l b { font-size: 14px; }
   .pr__l span { letter-spacing: .04em; }
+  .st__q { font-size: 10px; letter-spacing: .04em; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
 }
 
 /* dita, non mouse: zone tattili di almeno 40px su ogni schermo touch */
