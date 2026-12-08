@@ -858,7 +858,7 @@ let busy = false, lockUntil = 0, queued = 0, runAt = 0
 async function run(f) {
   const me = runAt = performance.now(); busy = true
   try { await f() } finally {
-    if (runAt === me) { busy = false; lockUntil = performance.now() + 60; flushSoon() }
+    if (runAt === me) { busy = false; lockUntil = performance.now() + 60; wheelSettle(); flushSoon() }
   }
 }
 /* dentro la sezione: le due pagine scorrono insieme, come un foglio solo */
@@ -954,42 +954,91 @@ function goTo(i, k = 0) {
 const nav = { go: goTo, get cur() { return cur } }
 const free = () => pl.hidden && !csOpenNow() && !document.querySelector('[data-load]')
 
+/* Quando il sito è occupato per un attimo (l'inizio di un passaggio, il video che parte) gli eventi aspettano e poi
+   arrivano tutti insieme: la loro distanza va misurata col tempo in cui sono successi (e.timeStamp), non con quello
+   in cui il codice riesce a leggerli. Per i browser che datano l'evento solo quando lo consegnano, un battito a ogni
+   fotogramma misura i blocchi del sito: il tempo passato bloccati non è mai una pausa del dito. */
+let jank = 0, hbLast = 0, hbOn = false, hbUntil = 0
+const stallPart = (dt) => (dt > 50 ? dt - 17 : 0)
+function beat() {
+  const now = performance.now()
+  jank += stallPart(now - hbLast); hbLast = now
+  if (busy || now < hbUntil) requestAnimationFrame(beat); else hbOn = false
+}
+/* il tempo passato finora con il sito bloccato (anche un blocco appena finito, che il battito non ha ancora visto) */
+function jankNow() {
+  const now = performance.now()
+  hbUntil = now + 2500
+  if (!hbOn) { hbOn = true; hbLast = now; requestAnimationFrame(beat); return jank }
+  return jank + stallPart(now - hbLast)
+}
+/* il momento dell'evento: e.timeStamp se è sullo stesso orologio di performance.now(), altrimenti adesso */
+const evT = (e, now = performance.now()) => (e.timeStamp > 0 && now - e.timeStamp > -50 && now - e.timeStamp < 5000 ? e.timeStamp : now)
+
 /* rotella e trackpad: l'inerzia non conta come gesto nuovo; se il gesto ha fatto scorrere un contenuto lungo, non cambia pagina */
-/* Un gesto = una pagina. L'inerzia del trackpad (numeri che calano piano) appartiene al gesto che l'ha
-   lanciata; un colpo nuovo si riconosce anche dentro la coda d'inerzia, perché i numeri risalgono di scatto. */
-let wAcc = 0, wLast = 0, wMag = 0, wDir = 0, wSpent = false, wPeak = 0, wDecay = false, wFloor = Infinity
-function wheelFresh(mag, d) {
-  const now = performance.now(), gap = now - wLast
-  let fresh = gap > 170
+/* Un gesto = una pagina. L'inerzia del trackpad (numeri che calano piano, per un secondo e più) appartiene al gesto
+   che l'ha lanciata. Dopo che il gesto ha girato pagina, ne comincia uno nuovo solo se:
+   - il dito si è davvero fermato (170 ms senza eventi, nel tempo degli eventi e al netto dei blocchi del sito), oppure
+   - va nell'altro verso, oppure
+   - la velocità, dopo essere calata, per due eventi di fila torna al doppio del punto più basso toccato:
+     l'inerzia cala sempre, solo un colpo nuovo dentro la coda d'inerzia la fa risalire così.
+   La velocità è px per ms nel tempo degli eventi: un evento che ne riassume diversi (il browser li unisce mentre il
+   sito è occupato) ha i numeri grandi ma anche un intervallo lungo, e non sembra un colpo nuovo. */
+let wAcc = 0, wDir = 0, wMag = 0, wSpent = false, wT = 0, wH = 0, wJ = 0, wDt = 16, wPeak = 0, wFloor = Infinity, wDecay = false, wUp = 0, wReal = false, wWin = [], wHold = 0
+function wheelFresh(e, mag, d) {
+  const now = performance.now(), jk = jankNow(), t = evT(e, now)
+  /* un evento datato ben prima di essere letto: questo browser data gli eventi quando succedono, ci si può fidare */
+  if (t < now - 60) wReal = true
+  const stalled = jk - wJ > 0
+  const gH = now - wH - (jk - wJ), gE = t - wT
+  const gap = Math.max(0, wReal ? gE : Math.min(gE, gH))
+  if (!stalled && gap > 2 && gap < 40) wDt = Math.min(34, Math.max(6, wDt * .8 + gap * .2))
+  wT = t; wH = now; wJ = jk
+  /* un evento arrivato dopo un blocco vale solo se è datato davvero (allora è la media giusta degli eventi uniti) */
+  const sure = !stalled || wReal
+  /* velocità sugli ultimi tre eventi: un intervallo storto da solo non la fa saltare. Se il browser data gli eventi
+     solo quando li consegna, il loro tempo non dice niente: ogni evento vale un fotogramma */
+  if (gap > 170 || d !== wDir) wWin = []
+  if (sure) { wWin.push([mag, wReal ? Math.min(120, Math.max(gap, wDt)) : wDt]); if (wWin.length > 3) wWin.shift() }
+  const r = wWin.length ? wWin.reduce((a, x) => a + x[0], 0) / wWin.reduce((a, x) => a + x[1], 0) : mag / wDt
+  /* durante un passaggio, e per poco dopo, un buco tra gli eventi non è una pausa del dito ma il sito occupato:
+     nello stesso verso lì un gesto nuovo si riconosce solo dalla risalita (o dal verso opposto) */
+  let fresh = gap > 170 && !(d === wDir && (busy || now < wHold))
   if (!fresh && wSpent && wDir && d !== wDir && mag >= Math.max(8, wMag * 1.25)) fresh = true
-  if (!fresh && wSpent && d === wDir && wDecay && mag >= 8 && mag > wMag * 1.5 && mag >= wFloor * 2.4) fresh = true
-  wLast = now
-  if (fresh) { wSpent = false; wAcc = 0; wPeak = 0; wDecay = false; wFloor = Infinity }
-  if (wSpent) {
-    wPeak = Math.max(wPeak, mag)
-    if (mag < wPeak * .5) wDecay = true
-    if (wDecay) wFloor = Math.min(wFloor, mag)
+  if (!fresh && wSpent && d === wDir) {
+    wUp = sure && wDecay && r >= wFloor * 2 && r * wDt >= 8 ? wUp + 1 : 0
+    if (wUp >= 2) fresh = true
+  }
+  if (fresh) { wSpent = false; wAcc = 0; wUp = 0 }
+  else if (wSpent && sure) {
+    wPeak = Math.max(wPeak, r)
+    if (r < wPeak * .7) wDecay = true
+    if (wDecay) wFloor = Math.min(wFloor, r)
   }
   wMag = mag; wDir = d
-  return fresh
+  return r
 }
-function wheelSpend(mag) { wSpent = true; wPeak = mag; wDecay = false; wFloor = Infinity }
+/* a passaggio finito l'orologio riparte da adesso: la coda d'inerzia che continua (un evento ogni 16 ms) resta del gesto speso */
+function wheelSettle() { const now = performance.now(); if (now - wH > 300) return; wHold = now + 180; wT = now; wH = now; wJ = jankNow() }
+function wheelSpend(r) { wSpent = true; wPeak = r; wDecay = false; wFloor = Infinity; wUp = 0 }
 addEventListener('wheel', (e) => {
   if (!free() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
   const dy = e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? innerHeight : 1)
-  if (Math.abs(dy) < 1) return
+  if (!dy) return
   const mag = Math.abs(dy), d = Math.sign(dy)
-  wheelFresh(mag, d)
+  /* anche i numeri minuscoli della fine dell'inerzia tengono il gesto vivo (non lasciano un buco che sembri una pausa) */
+  const r = wheelFresh(e, mag, d)
+  if (mag < 1) return
   const sc = scroller()
   if (sc && !atEdge(sc, d)) {
     /* la rotella sopra la testata muove comunque il contenuto */
     if (!sc.contains(e.target)) { e.preventDefault(); sc.scrollBy({ top: dy }) }
-    wheelSpend(mag); return
+    wheelSpend(r); return
   }
   e.preventDefault()
   if (wSpent) return
   wAcc += dy
-  if (Math.abs(wAcc) > 24) { wheelSpend(mag); page(Math.sign(wAcc), 'wheel'); wAcc = 0 }
+  if (Math.abs(wAcc) > 24) { wheelSpend(r); page(Math.sign(wAcc), 'wheel'); wAcc = 0 }
 }, { passive: false })
 
 /* dito: la pagina non scorre mai da sola; il gesto verticale cambia pagina appena supera la soglia.
