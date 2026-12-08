@@ -431,19 +431,29 @@ body.is-pl .pos { visibility: hidden; }
 .st__out { color: var(--ink-2); text-transform: none; letter-spacing: .01em; }
 .st__out:empty { display: none; }
 .st__ft { grid-column: 1 / -1; color: var(--ink-3); position: absolute; left: 50%; bottom: var(--pad); transform: translateX(-50%); white-space: nowrap; }
-/* computer: la foto fa da cornice. Le tre colonne partono alla sua cima e finiscono al suo piede:
-   sopra l'etichetta, il titolo e i contatti diretti; al piede i clienti con il link alla fotografia e il modulo,
-   che chiude con Invia sulla linea del bordo inferiore della foto. La foto resta almeno 4:5 e si allunga
-   se il testo accanto è più alto; quando è lei la più alta, lo spazio in più resta tra i due gruppi */
+/* computer: la foto fa da cornice. Etichette alla sua cima; nella colonna di mezzo i clienti e il link alla
+   fotografia chiudono al suo piede. La foto resta almeno 4:5 e si allunga se il testo accanto è più alto
+   (al massimo poco oltre 2:3, di più taglierebbe le persone); sugli schermi molto larghi non supera 400px
+   di larghezza, così tra le persone e i loghi non resta un vuoto. I contatti sono un blocco unico dall'alto:
+   tra i contatti diretti e il modulo lo spazio cresce al massimo di 40px (così Invia arriva al piede della foto
+   quando la differenza è piccola); sugli schermi grandi il modulo finisce più in alto della foto */
 .st:not(.is-split) { align-items: stretch; }
-/* la cornice la fanno la foto e il testo accanto; i contatti la seguono (in una finestra stretta, se sono più lunghi, scendono oltre) */
-.st:not(.is-split) .st__about { align-self: start; container-type: inline-size; }
-/* la foto si allunga al massimo fino a poco oltre 2:3: di più taglierebbe troppo le persone */
-.st:not(.is-split) .st__img { align-self: stretch; width: 100%; max-height: calc((100cqw - clamp(16px, 2vw, 32px)) / 2 * 1.55); }
-.st:not(.is-split) .st__logos, .st:not(.is-split) .st__f { margin-top: auto; }
+.st:not(.is-split) .st__about {
+  align-self: start; container-type: inline-size;
+  grid-template-columns: minmax(0, min(calc(50% - clamp(16px, 2vw, 32px) / 2), 400px)) minmax(0, 1fr);
+}
+.st:not(.is-split) .st__img { align-self: stretch; width: 100%; max-height: calc(min((100cqw - clamp(16px, 2vw, 32px)) / 2, 400px) * 1.55); }
+.st:not(.is-split) .st__logos { margin-top: auto; }
+.st:not(.is-split) .st__ct { --g: 22px; gap: var(--g); }
+.st:not(.is-split) .st__ct::before { content: ''; order: 1; flex: 1 1 0; max-height: 40px; margin-top: calc(-1 * var(--g)); }
+.st:not(.is-split) .st__ct > .st__f, .st:not(.is-split) .st__ct > .st__ft { order: 2; }
+.st:not(.is-split) .st__f { margin-top: 0; }
+/* colonna di mezzo stretta (finestre piccole): il link alla fotografia resta nella sua colonna */
+@container (max-width: 560px) { .st__foto { letter-spacing: .04em; } }
 /* finestre basse: spazi più stretti, così lo Studio sta in una schermata anche con quattro contatti */
 @media (max-height: 700px) {
-  .st:not(.is-split) :is(.st__txt, .st__ct) { gap: 16px; }
+  .st:not(.is-split) .st__txt { gap: 16px; }
+  .st:not(.is-split) .st__ct { --g: 16px; }
   .st:not(.is-split) :is(.st__f, .st__row) { gap: 16px; }
   .v--st { padding-top: calc(var(--hd) + 12px); }
 }
