@@ -31,13 +31,12 @@ addEventListener('focusout', () => setTimeout(syncVH, 320))
 const EN = {
   'nav.1': 'Work', 'nav.2': 'Formats', 'nav.3': 'Studio',
   'pp.pause': 'Pause', 'pp.play': 'Play', 'cue': 'Scroll to discover',
-  'sys.k': 'Recommended', 'sys.h': 'Content system', 'sys.lead': 'One shoot day. Months of content.',
+  'sys.k': 'Yearly service', 'sys.h': 'Content system',
   'pr.1': 'editorial', 'pr.2': 'short', 'pr.3': 'micro', 'pr.src': 'shoot day',
-  'st.1': 'shoot day', 'st.2': 'pieces shot, one visual language', 'st.3': 'editorial, short, micro', 'st.4': 'ready to post, in&nbsp;the&nbsp;reserve for 12 months',
-  'cal.1': 'ready', 'cal.2': 'in&nbsp;the&nbsp;reserve, 12 months', 'cue.sys': 'Recommended: the content system', 'one.h': 'Three formats',
+  'st.v1': '1 day', 'st.1': 'Everything is shot in one go. It costs less than ordering videos one by one.', 'st.v2': '38 pieces', 'st.2': '1 editorial, 12 short, 25 micro.', 'st.v3': '12 months', 'st.3': 'We stay with you: 14 pieces go out now, the other 24 when you need them.',
+  'cal.1': 'ready', 'cal.2': 'in&nbsp;the&nbsp;reserve, 12 months', 'cue.sys': 'Or all year: Content system', 'one.h': 'Three formats',
   'sys.ask': 'Ask', 'sys.case': 'The system at work: Isabella Pistillo',
-  'sys.res': 'The reserve opens when you need it: +3&nbsp;short&nbsp;· +3&nbsp;short and&nbsp;5&nbsp;micro&nbsp;· all&nbsp;24.',
-  'one.k': 'Formats',
+  'one.k': 'Single videos',
   'f.evento': 'Event reel', 'f.evento.d': 'One vertical reel up to 45″, ready the day after the event.',
   'f.evento.1': 'Filming during the event', 'f.evento.2': 'Edit, colour and music', 'f.evento.3': 'Delivered in 9:16 the next day',
   'f.social': 'Short form', 'f.social.d': 'A series of 7 to 30″ videos with one visual language.',
@@ -767,7 +766,6 @@ function sysPlay() {
     .fromTo('.pr__src', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .6 }, 0)
     .fromTo('.pr__in', { attr: { x2: 0, y2: 152 } }, { attr: { x2: CX, y2: CY }, duration: 1.1, ease: 'power2.inOut' }, .1)
     /* 02 · 38 contenuti girati, un solo linguaggio: il prisma si accende */
-    .add(stepOn(1), 1.3)
     .fromTo('.pr__cal', { opacity: 0 }, { opacity: 1, duration: .4 }, 1.3)
     .to('.pr__tetra', { opacity: 1, duration: .7 }, 1.2)
     .to('.pr__shadow', { opacity: 1, duration: .7 }, 1.2)
@@ -775,7 +773,7 @@ function sysPlay() {
     /* la luce lo colpisce e lui gira: un giro solo, che si posa (poi continua piano da solo) */
     .fromTo(prSpin, { rotationY: 0 }, { rotationY: 360, duration: 2.6, ease: 'expo.out' }, 1.2)
     /* 03 · 1 editoriale, 12 short, 25 micro: i raggi si separano */
-    .add(stepOn(2), 2.5)
+    .add(stepOn(1), 2.5)
     .set('.pr__rays', { opacity: 1 }, 2.5)
     .to('.pr__fans', { opacity: 1, duration: 1.4, ease: 'power2.out' }, 3.1)
     .to(rays.filter(l => l.dataset.g === '1'), { attr: { x2: (i, el) => +el.dataset.x, y2: (i, el) => +el.dataset.y }, duration: 1 }, 2.5)
@@ -788,9 +786,9 @@ function sysPlay() {
     .fromTo('.pr__l--3', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5 }, 3.65)
     .add(() => countUp(nums[2], 25, .9), 3.65)
     /* 04 · 14 pronti subito, 24 in riserva per 12 mesi */
-    .add(stepOn(3), 4.6)
+    .add(stepOn(2), 4.6)
     .fromTo('.pr__calk > span', { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .6, stagger: .5 }, 4.75)
-    .to({}, { duration: 1.6 })
+    .to({}, { duration: 1.8 })
   /* le tacche dentro la timeline: se si esce a metà si fermano con lei */
   ticks.forEach((t, k) => {
     /* ogni raggio che esce riempie le sue caselle: 1 editoriale, 12 short, 25 micro */
