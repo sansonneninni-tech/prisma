@@ -31,9 +31,9 @@ addEventListener('focusout', () => setTimeout(syncVH, 320))
 const EN = {
   'nav.1': 'Work', 'nav.2': 'Formats', 'nav.3': 'Studio',
   'pp.pause': 'Pause', 'pp.play': 'Play', 'cue': 'Scroll to discover',
-  'sys.k': 'Yearly service · recommended', 'sys.h': 'Content system', 'sys.lead': 'Formats are booked one at a time. With the system we stay with you for a year.',
+  'sys.k': 'Yearly service', 'sys.h': 'Content system',
   'pr.1': 'editorial', 'pr.2': 'short', 'pr.3': 'micro', 'pr.src': 'shoot day',
-  'st.v1': '1 day', 'st.1': 'of shooting, only once: that is why it is better value', 'st.2': 'pieces: 1 editorial, 12 short, 25 micro', 'st.v3': '12 months', 'st.3': 'we stay with you: 14 go out now, 24 when you need them',
+  'st.v1': '1 day', 'st.1': 'Everything is shot in one go. It costs less than ordering videos one by one.', 'st.v2': '38 pieces', 'st.2': '1 editorial, 12 short, 25 micro.', 'st.v3': '12 months', 'st.3': 'We stay with you: 14 pieces go out now, the other 24 when you need them.',
   'cal.1': 'ready', 'cal.2': 'in&nbsp;the&nbsp;reserve, 12 months', 'cue.sys': 'Or all year: Content system', 'one.h': 'Three formats',
   'sys.ask': 'Ask', 'sys.case': 'The system at work: Isabella Pistillo',
   'one.k': 'Single videos',
