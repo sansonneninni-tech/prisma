@@ -1500,6 +1500,1122 @@
    }
   },
   {
+   "id": "09",
+   "slug": "foto-09",
+   "aspect_ratio": 0.667,
+   "orientamento": "verticale",
+   "tela_px": [
+    1366,
+    2048
+   ],
+   "colore_dominante": "#d1a589",
+   "palette": [
+    {
+     "hex": "#d1a589",
+     "share": 0.255
+    },
+    {
+     "hex": "#a77e6d",
+     "share": 0.251
+    },
+    {
+     "hex": "#2c2523",
+     "share": 0.209
+    },
+    {
+     "hex": "#eabf9d",
+     "share": 0.149
+    },
+    {
+     "hex": "#f5d0af",
+     "share": 0.136
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JQBOmUI7gA0R9ONVmW6dcAAD+4YxJazfV+xcTNWG9I9fi0/uJiQKzmfh8AWUS216455K8iYI/EF+deEk7XwY/h5EC+TvZK2YKIt59fUDo1C6qJ0brAAdd3M/RJsUV2OlgAA==",
+   "alt": "Volto a occhi chiusi in seppia, fumo sulla bocca",
+   "immagini": {
+    "tela": {
+     "w": 1366,
+     "h": 2048,
+     "avif": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/09/foto-09_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1439,
+       "file": "opere/09/foto-09_tela_960.avif"
+      },
+      {
+       "w": 1366,
+       "h": 2048,
+       "file": "opere/09/foto-09_tela_1366.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/09/foto-09_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1439,
+       "file": "opere/09/foto-09_tela_960.webp"
+      },
+      {
+       "w": 1366,
+       "h": 2048,
+       "file": "opere/09/foto-09_tela_1366.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1366,
+      "h": 2048,
+      "file": "opere/09/foto-09_tela_1366.jpg"
+     },
+     "src": "DSC06860-Edit-Edit.jpg",
+     "aspect_ratio": 0.667
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/09/foto-09_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/09/foto-09_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/09/foto-09_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/09/foto-09_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/09/foto-09_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 546,
+     "h": 546,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/09/foto-09_dettaglio-1_480.avif"
+      },
+      {
+       "w": 546,
+       "h": 546,
+       "file": "opere/09/foto-09_dettaglio-1_546.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/09/foto-09_dettaglio-1_480.webp"
+      },
+      {
+       "w": 546,
+       "h": 546,
+       "file": "opere/09/foto-09_dettaglio-1_546.webp"
+      }
+     ],
+     "jpg": {
+      "w": 546,
+      "h": 546,
+      "file": "opere/09/foto-09_dettaglio-1_546.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 546,
+     "h": 546,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/09/foto-09_dettaglio-2_480.avif"
+      },
+      {
+       "w": 546,
+       "h": 546,
+       "file": "opere/09/foto-09_dettaglio-2_546.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/09/foto-09_dettaglio-2_480.webp"
+      },
+      {
+       "w": 546,
+       "h": 546,
+       "file": "opere/09/foto-09_dettaglio-2_546.webp"
+      }
+     ],
+     "jpg": {
+      "w": 546,
+      "h": 546,
+      "file": "opere/09/foto-09_dettaglio-2_546.jpg"
+     }
+    }
+   }
+  },
+  {
+   "id": "10",
+   "slug": "foto-10",
+   "aspect_ratio": 1.0,
+   "orientamento": "quadrato",
+   "tela_px": [
+    2048,
+    2048
+   ],
+   "colore_dominante": "#1c170b",
+   "palette": [
+    {
+     "hex": "#1c170b",
+     "share": 0.256
+    },
+    {
+     "hex": "#342d1a",
+     "share": 0.246
+    },
+    {
+     "hex": "#4d452d",
+     "share": 0.238
+    },
+    {
+     "hex": "#6c6148",
+     "share": 0.155
+    },
+    {
+     "hex": "#998d82",
+     "share": 0.104
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwBACdASoUABQAPu1erE2ppKSiMBgMATAdiWUAuwAPSvDIZu/bIh5/Wn+PAAD+6PDx27OgMFEkCOKWVh+BlPJIi1ODxBtQn/jb1r++6BMNzzzokFm+qUewo1wAAA==",
+   "alt": "Montagna mossa nella notte con una luce bianca dietro",
+   "immagini": {
+    "tela": {
+     "w": 2048,
+     "h": 2048,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 960,
+       "file": "opere/10/foto-10_tela_960.avif"
+      },
+      {
+       "w": 1600,
+       "h": 1600,
+       "file": "opere/10/foto-10_tela_1600.avif"
+      },
+      {
+       "w": 2048,
+       "h": 2048,
+       "file": "opere/10/foto-10_tela_2048.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 960,
+       "file": "opere/10/foto-10_tela_960.webp"
+      },
+      {
+       "w": 1600,
+       "h": 1600,
+       "file": "opere/10/foto-10_tela_1600.webp"
+      },
+      {
+       "w": 2048,
+       "h": 2048,
+       "file": "opere/10/foto-10_tela_2048.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1600,
+      "h": 1600,
+      "file": "opere/10/foto-10_tela_1600.jpg"
+     },
+     "src": "DSC08751.jpg",
+     "aspect_ratio": 1.0
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/10/foto-10_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/10/foto-10_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/10/foto-10_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/10/foto-10_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/10/foto-10_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 819,
+     "h": 819,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_dettaglio-1_480.avif"
+      },
+      {
+       "w": 819,
+       "h": 819,
+       "file": "opere/10/foto-10_dettaglio-1_819.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_dettaglio-1_480.webp"
+      },
+      {
+       "w": 819,
+       "h": 819,
+       "file": "opere/10/foto-10_dettaglio-1_819.webp"
+      }
+     ],
+     "jpg": {
+      "w": 819,
+      "h": 819,
+      "file": "opere/10/foto-10_dettaglio-1_819.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 716,
+     "h": 716,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_dettaglio-2_480.avif"
+      },
+      {
+       "w": 716,
+       "h": 716,
+       "file": "opere/10/foto-10_dettaglio-2_716.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/10/foto-10_dettaglio-2_480.webp"
+      },
+      {
+       "w": 716,
+       "h": 716,
+       "file": "opere/10/foto-10_dettaglio-2_716.webp"
+      }
+     ],
+     "jpg": {
+      "w": 716,
+      "h": 716,
+      "file": "opere/10/foto-10_dettaglio-2_716.jpg"
+     }
+    }
+   }
+  },
+  {
+   "id": "11",
+   "slug": "foto-11",
+   "aspect_ratio": 0.7231,
+   "orientamento": "verticale",
+   "tela_px": [
+    1481,
+    2048
+   ],
+   "colore_dominante": "#12060d",
+   "palette": [
+    {
+     "hex": "#12060d",
+     "share": 0.273
+    },
+    {
+     "hex": "#e2b0ba",
+     "share": 0.216
+    },
+    {
+     "hex": "#8f555b",
+     "share": 0.197
+    },
+    {
+     "hex": "#e6dbf0",
+     "share": 0.178
+    },
+    {
+     "hex": "#faf6fd",
+     "share": 0.137
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoOABQAPu1iqU2ppaOiMAgBMB2JbACdACGq808bwL7nAaehAAD+yZS1FfXLUHYZ/+ogYq546vxdM2bd/W77K7zr1tiJ/k7MHFpHaujS02kzDh98oNz3QOyKbp+rxbt60s2vOvqjo/teAUJZR3vgPHQUkhTShREk5a3QAA==",
+   "alt": "Volto sfocato in luce rosa, viola e arancione",
+   "immagini": {
+    "tela": {
+     "w": 1481,
+     "h": 2048,
+     "avif": [
+      {
+       "w": 480,
+       "h": 664,
+       "file": "opere/11/foto-11_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1328,
+       "file": "opere/11/foto-11_tela_960.avif"
+      },
+      {
+       "w": 1481,
+       "h": 2048,
+       "file": "opere/11/foto-11_tela_1481.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 664,
+       "file": "opere/11/foto-11_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1328,
+       "file": "opere/11/foto-11_tela_960.webp"
+      },
+      {
+       "w": 1481,
+       "h": 2048,
+       "file": "opere/11/foto-11_tela_1481.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1481,
+      "h": 2048,
+      "file": "opere/11/foto-11_tela_1481.jpg"
+     },
+     "src": "DSC09404-Edit.jpg",
+     "aspect_ratio": 0.7231
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/11/foto-11_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/11/foto-11_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/11/foto-11_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/11/foto-11_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/11/foto-11_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 592,
+     "h": 592,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/11/foto-11_dettaglio-1_480.avif"
+      },
+      {
+       "w": 592,
+       "h": 592,
+       "file": "opere/11/foto-11_dettaglio-1_592.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/11/foto-11_dettaglio-1_480.webp"
+      },
+      {
+       "w": 592,
+       "h": 592,
+       "file": "opere/11/foto-11_dettaglio-1_592.webp"
+      }
+     ],
+     "jpg": {
+      "w": 592,
+      "h": 592,
+      "file": "opere/11/foto-11_dettaglio-1_592.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 592,
+     "h": 592,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/11/foto-11_dettaglio-2_480.avif"
+      },
+      {
+       "w": 592,
+       "h": 592,
+       "file": "opere/11/foto-11_dettaglio-2_592.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/11/foto-11_dettaglio-2_480.webp"
+      },
+      {
+       "w": 592,
+       "h": 592,
+       "file": "opere/11/foto-11_dettaglio-2_592.webp"
+      }
+     ],
+     "jpg": {
+      "w": 592,
+      "h": 592,
+      "file": "opere/11/foto-11_dettaglio-2_592.jpg"
+     }
+    }
+   }
+  },
+  {
+   "id": "12",
+   "slug": "foto-12",
+   "aspect_ratio": 0.6667,
+   "orientamento": "verticale",
+   "tela_px": [
+    2000,
+    3000
+   ],
+   "colore_dominante": "#4c4906",
+   "palette": [
+    {
+     "hex": "#4c4906",
+     "share": 0.265
+    },
+    {
+     "hex": "#817c17",
+     "share": 0.243
+    },
+    {
+     "hex": "#a9a331",
+     "share": 0.216
+    },
+    {
+     "hex": "#7c5e0c",
+     "share": 0.182
+    },
+    {
+     "hex": "#804207",
+     "share": 0.094
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JbACdMoR4GCn+h6hZ/vIunwmYAP65NO6fcsoVFI/PK6ZFfQCBSMc7ff68lAMOaU96bZDZrD97+/XsOMWFNrr7lKAjkiBlGrUJrnxyeBn52AjdR8QwR7QJnd3lyQAA",
+   "alt": "Papaveri rossi tra l'erba di notte, col flash",
+   "immagini": {
+    "tela": {
+     "w": 2000,
+     "h": 3000,
+     "avif": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/12/foto-12_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/12/foto-12_tela_960.avif"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/12/foto-12_tela_1600.avif"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/12/foto-12_tela_2000.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/12/foto-12_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/12/foto-12_tela_960.webp"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/12/foto-12_tela_1600.webp"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/12/foto-12_tela_2000.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1600,
+      "h": 2400,
+      "file": "opere/12/foto-12_tela_1600.jpg"
+     },
+     "src": "papaveri.png",
+     "aspect_ratio": 0.6667
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/12/foto-12_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/12/foto-12_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/12/foto-12_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/12/foto-12_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/12/foto-12_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 700,
+     "h": 700,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/12/foto-12_dettaglio-1_480.avif"
+      },
+      {
+       "w": 700,
+       "h": 700,
+       "file": "opere/12/foto-12_dettaglio-1_700.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/12/foto-12_dettaglio-1_480.webp"
+      },
+      {
+       "w": 700,
+       "h": 700,
+       "file": "opere/12/foto-12_dettaglio-1_700.webp"
+      }
+     ],
+     "jpg": {
+      "w": 700,
+      "h": 700,
+      "file": "opere/12/foto-12_dettaglio-1_700.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 700,
+     "h": 700,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/12/foto-12_dettaglio-2_480.avif"
+      },
+      {
+       "w": 700,
+       "h": 700,
+       "file": "opere/12/foto-12_dettaglio-2_700.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/12/foto-12_dettaglio-2_480.webp"
+      },
+      {
+       "w": 700,
+       "h": 700,
+       "file": "opere/12/foto-12_dettaglio-2_700.webp"
+      }
+     ],
+     "jpg": {
+      "w": 700,
+      "h": 700,
+      "file": "opere/12/foto-12_dettaglio-2_700.jpg"
+     }
+    }
+   }
+  },
+  {
+   "id": "13",
+   "slug": "foto-13",
+   "aspect_ratio": 0.6685,
+   "orientamento": "verticale",
+   "tela_px": [
+    1369,
+    2048
+   ],
+   "colore_dominante": "#20110a",
+   "palette": [
+    {
+     "hex": "#20110a",
+     "share": 0.233
+    },
+    {
+     "hex": "#9b6036",
+     "share": 0.229
+    },
+    {
+     "hex": "#18100c",
+     "share": 0.203
+    },
+    {
+     "hex": "#27140b",
+     "share": 0.171
+    },
+    {
+     "hex": "#1c110b",
+     "share": 0.164
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JQAALdbbWZ0AA/vDEFqGHIXSKlIGOKff/vlYVq+BRGfxX4WxY3fifiAMiLm0z3wRv99gAAAA=",
+   "alt": "Piatto con un pezzo di pane e un tovagliolo su un tavolo scuro",
+   "immagini": {
+    "tela": {
+     "w": 1369,
+     "h": 2048,
+     "avif": [
+      {
+       "w": 480,
+       "h": 718,
+       "file": "opere/13/foto-13_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1436,
+       "file": "opere/13/foto-13_tela_960.avif"
+      },
+      {
+       "w": 1369,
+       "h": 2048,
+       "file": "opere/13/foto-13_tela_1369.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 718,
+       "file": "opere/13/foto-13_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1436,
+       "file": "opere/13/foto-13_tela_960.webp"
+      },
+      {
+       "w": 1369,
+       "h": 2048,
+       "file": "opere/13/foto-13_tela_1369.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1369,
+      "h": 2048,
+      "file": "opere/13/foto-13_tela_1369.jpg"
+     },
+     "src": "Immagine PNG 18.jpg",
+     "aspect_ratio": 0.6685
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/13/foto-13_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/13/foto-13_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/13/foto-13_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/13/foto-13_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/13/foto-13_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 547,
+     "h": 547,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/13/foto-13_dettaglio-1_480.avif"
+      },
+      {
+       "w": 547,
+       "h": 547,
+       "file": "opere/13/foto-13_dettaglio-1_547.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/13/foto-13_dettaglio-1_480.webp"
+      },
+      {
+       "w": 547,
+       "h": 547,
+       "file": "opere/13/foto-13_dettaglio-1_547.webp"
+      }
+     ],
+     "jpg": {
+      "w": 547,
+      "h": 547,
+      "file": "opere/13/foto-13_dettaglio-1_547.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 547,
+     "h": 547,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/13/foto-13_dettaglio-2_480.avif"
+      },
+      {
+       "w": 547,
+       "h": 547,
+       "file": "opere/13/foto-13_dettaglio-2_547.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/13/foto-13_dettaglio-2_480.webp"
+      },
+      {
+       "w": 547,
+       "h": 547,
+       "file": "opere/13/foto-13_dettaglio-2_547.webp"
+      }
+     ],
+     "jpg": {
+      "w": 547,
+      "h": 547,
+      "file": "opere/13/foto-13_dettaglio-2_547.jpg"
+     }
+    }
+   }
+  },
+  {
+   "id": "14",
+   "slug": "foto-14",
+   "aspect_ratio": 0.6667,
+   "orientamento": "verticale",
+   "tela_px": [
+    2000,
+    3000
+   ],
+   "colore_dominante": "#e3f7f9",
+   "palette": [
+    {
+     "hex": "#e3f7f9",
+     "share": 0.239
+    },
+    {
+     "hex": "#e8f7f8",
+     "share": 0.227
+    },
+    {
+     "hex": "#e5f7f9",
+     "share": 0.221
+    },
+    {
+     "hex": "#e1f4f7",
+     "share": 0.216
+    },
+    {
+     "hex": "#e7c7b1",
+     "share": 0.097
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JQBfJBDvpftkAAP7vtL+IjF2YOhV1ijTvAAxRtHenCOFxilIAAA==",
+   "alt": "Forma arancione lucida su fondo azzurro",
+   "immagini": {
+    "tela": {
+     "w": 2000,
+     "h": 3000,
+     "avif": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/14/foto-14_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/14/foto-14_tela_960.avif"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/14/foto-14_tela_1600.avif"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/14/foto-14_tela_2000.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/14/foto-14_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/14/foto-14_tela_960.webp"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/14/foto-14_tela_1600.webp"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/14/foto-14_tela_2000.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1600,
+      "h": 2400,
+      "file": "opere/14/foto-14_tela_1600.jpg"
+     },
+     "src": "ovale.png",
+     "aspect_ratio": 0.6667
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/14/foto-14_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/14/foto-14_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/14/foto-14_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/14/foto-14_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/14/foto-14_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 800,
+     "h": 800,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/14/foto-14_dettaglio-1_480.avif"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/14/foto-14_dettaglio-1_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/14/foto-14_dettaglio-1_480.webp"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/14/foto-14_dettaglio-1_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 800,
+      "file": "opere/14/foto-14_dettaglio-1_800.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 800,
+     "h": 800,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/14/foto-14_dettaglio-2_480.avif"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/14/foto-14_dettaglio-2_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/14/foto-14_dettaglio-2_480.webp"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/14/foto-14_dettaglio-2_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 800,
+      "file": "opere/14/foto-14_dettaglio-2_800.jpg"
+     }
+    }
+   }
+  },
+  {
    "id": "51",
    "slug": "foto-51",
    "aspect_ratio": 0.6668,

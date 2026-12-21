@@ -142,6 +142,108 @@
    ]
   },
   {
+   "id": "09",
+   "file": "DSC06860-Edit-Edit.jpg",
+   "alt": "Volto a occhi chiusi in seppia, fumo sulla bocca",
+   "particolari": [
+    [
+     0.45,
+     0.4,
+     0.4
+    ],
+    [
+     0.3,
+     0.82,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "file": "DSC08751.jpg",
+   "alt": "Montagna mossa nella notte con una luce bianca dietro",
+   "particolari": [
+    [
+     0.45,
+     0.55,
+     0.4
+    ],
+    [
+     0.3,
+     0.65,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "file": "DSC09404-Edit.jpg",
+   "alt": "Volto sfocato in luce rosa, viola e arancione",
+   "particolari": [
+    [
+     0.4,
+     0.32,
+     0.4
+    ],
+    [
+     0.5,
+     0.75,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "file": "papaveri.png",
+   "alt": "Papaveri rossi tra l'erba di notte, col flash",
+   "particolari": [
+    [
+     0.6,
+     0.42,
+     0.35
+    ],
+    [
+     0.65,
+     0.92,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "file": "Immagine PNG 18.jpg",
+   "alt": "Piatto con un pezzo di pane e un tovagliolo su un tavolo scuro",
+   "particolari": [
+    [
+     0.45,
+     0.42,
+     0.4
+    ],
+    [
+     0.62,
+     0.55,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "file": "ovale.png",
+   "alt": "Forma arancione lucida su fondo azzurro",
+   "particolari": [
+    [
+     0.55,
+     0.43,
+     0.4
+    ],
+    [
+     0.3,
+     0.6,
+     0.4
+    ]
+   ]
+  },
+  {
    "id": "51",
    "file": "Mare su tela.jpg",
    "alt": "Riflessi d'oro sull'acqua scura del mare",

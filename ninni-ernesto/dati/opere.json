@@ -198,6 +198,138 @@
   "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
  },
  {
+  "id": "09",
+  "titolo": "Occhi chiusi",
+  "titolo_en": "Closed eyes",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 45,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
+  "id": "10",
+  "titolo": "Montagna",
+  "titolo_en": "Mountain",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 50,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
+  "id": "11",
+  "titolo": "Viola",
+  "titolo_en": "Violet",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 45,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
+  "id": "12",
+  "titolo": "Papaveri",
+  "titolo_en": "Poppies",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 60,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
+  "id": "13",
+  "titolo": "Pane",
+  "titolo_en": "Bread",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 45,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
+  "id": "14",
+  "titolo": "Ovale",
+  "titolo_en": "Oval",
+  "autore": "ninni",
+  "tecnica": "Stampa fine art a pigmenti",
+  "misure": null,
+  "prezzo_eur": null,
+  "disponibilita": "disponibile",
+  "descrizione_it": null,
+  "descrizione_en": null,
+  "cornice": null,
+  "anno": null,
+  "luogo": null,
+  "stampa_max_cm": 60,
+  "edizione": null,
+  "campi_mancanti": [
+   "titolo da confermare con Ninni",
+   "anno"
+  ],
+  "note_abbinamento": "Titolo provvisorio scelto dal sito: da confermare."
+ },
+ {
   "tecnica": "Stampa fine art a pigmenti",
   "misure": null,
   "prezzo_eur": null,
