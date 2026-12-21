@@ -16,10 +16,10 @@ import {
 import { slugify } from '../src/catalog/slug.ts';
 
 describe('catalog (real data files: Ninni & Ernesto)', () => {
-  it('loads the 14 photos by Ninni and the 10 by Ernesto (Mare su tela is one series of 8)', () => {
+  it('loads the 15 photos by Ninni and the 10 by Ernesto (Mare su tela is one series of 8)', () => {
     const all = getArtworks();
-    expect(all).toHaveLength(24);
-    expect(all.filter((a) => a.author === 'ninni')).toHaveLength(14);
+    expect(all).toHaveLength(25);
+    expect(all.filter((a) => a.author === 'ninni')).toHaveLength(15);
     expect(all.filter((a) => a.author === 'ernesto')).toHaveLength(10);
     const mare = getArtwork('51')!;
     expect(mare.series).toHaveLength(8);

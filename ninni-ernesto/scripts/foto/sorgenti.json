@@ -244,6 +244,23 @@
    ]
   },
   {
+   "id": "15",
+   "file": "papavero.jpg",
+   "alt": "Papavero rosa e bianco sfocato su un fondo di cartone",
+   "particolari": [
+    [
+     0.55,
+     0.25,
+     0.45
+    ],
+    [
+     0.55,
+     0.6,
+     0.4
+    ]
+   ]
+  },
+  {
    "id": "51",
    "file": "Mare su tela.jpg",
    "alt": "Riflessi d'oro sull'acqua scura del mare",
