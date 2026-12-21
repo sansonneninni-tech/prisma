@@ -483,6 +483,214 @@
    ]
   },
   {
+   "id": "09-20x30",
+   "titolo": "Occhi chiusi",
+   "larghezza_cm": 20,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "09-20x30.glb",
+   "usdz": "09-20x30.usdz",
+   "glb_kb": 162,
+   "usdz_kb": 163,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "09-30x45",
+   "titolo": "Occhi chiusi",
+   "larghezza_cm": 30,
+   "altezza_cm": 45,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "09-30x45.glb",
+   "usdz": "09-30x45.usdz",
+   "glb_kb": 162,
+   "usdz_kb": 163,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "10-30x30",
+   "titolo": "Montagna",
+   "larghezza_cm": 30,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "10-30x30.glb",
+   "usdz": "10-30x30.usdz",
+   "glb_kb": 188,
+   "usdz_kb": 189,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "10-50x50",
+   "titolo": "Montagna",
+   "larghezza_cm": 50,
+   "altezza_cm": 50,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "10-50x50.glb",
+   "usdz": "10-50x50.usdz",
+   "glb_kb": 811,
+   "usdz_kb": 812,
+   "texture_px": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "id": "11-30x40",
+   "titolo": "Viola",
+   "larghezza_cm": 30,
+   "altezza_cm": 40,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "11-30x40.glb",
+   "usdz": "11-30x40.usdz",
+   "glb_kb": 162,
+   "usdz_kb": 163,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "12-20x30",
+   "titolo": "Papaveri",
+   "larghezza_cm": 20,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "12-20x30.glb",
+   "usdz": "12-20x30.usdz",
+   "glb_kb": 353,
+   "usdz_kb": 354,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "12-30x45",
+   "titolo": "Papaveri",
+   "larghezza_cm": 30,
+   "altezza_cm": 45,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "12-30x45.glb",
+   "usdz": "12-30x45.usdz",
+   "glb_kb": 353,
+   "usdz_kb": 354,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "12-40x60",
+   "titolo": "Papaveri",
+   "larghezza_cm": 40,
+   "altezza_cm": 60,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "12-40x60.glb",
+   "usdz": "12-40x60.usdz",
+   "glb_kb": 1022,
+   "usdz_kb": 1023,
+   "texture_px": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "id": "13-20x30",
+   "titolo": "Pane",
+   "larghezza_cm": 20,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "13-20x30.glb",
+   "usdz": "13-20x30.usdz",
+   "glb_kb": 137,
+   "usdz_kb": 138,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "13-30x45",
+   "titolo": "Pane",
+   "larghezza_cm": 30,
+   "altezza_cm": 45,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "13-30x45.glb",
+   "usdz": "13-30x45.usdz",
+   "glb_kb": 137,
+   "usdz_kb": 138,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "14-20x30",
+   "titolo": "Ovale",
+   "larghezza_cm": 20,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "14-20x30.glb",
+   "usdz": "14-20x30.usdz",
+   "glb_kb": 165,
+   "usdz_kb": 166,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "14-30x45",
+   "titolo": "Ovale",
+   "larghezza_cm": 30,
+   "altezza_cm": 45,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "14-30x45.glb",
+   "usdz": "14-30x45.usdz",
+   "glb_kb": 165,
+   "usdz_kb": 166,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "14-40x60",
+   "titolo": "Ovale",
+   "larghezza_cm": 40,
+   "altezza_cm": 60,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "14-40x60.glb",
+   "usdz": "14-40x60.usdz",
+   "glb_kb": 683,
+   "usdz_kb": 684,
+   "texture_px": [
+    2048,
+    2048
+   ]
+  },
+  {
    "id": "51-ed-20x30",
    "titolo": "Mare su tela",
    "larghezza_cm": 20,
