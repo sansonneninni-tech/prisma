@@ -2616,6 +2616,197 @@
    }
   },
   {
+   "id": "15",
+   "slug": "foto-15",
+   "aspect_ratio": 0.6667,
+   "orientamento": "verticale",
+   "tela_px": [
+    2000,
+    3000
+   ],
+   "colore_dominante": "#ac7452",
+   "palette": [
+    {
+     "hex": "#ac7452",
+     "share": 0.257
+    },
+    {
+     "hex": "#cb9377",
+     "share": 0.246
+    },
+    {
+     "hex": "#804b2f",
+     "share": 0.239
+    },
+    {
+     "hex": "#f1e2d9",
+     "share": 0.134
+    },
+    {
+     "hex": "#e3b7af",
+     "share": 0.124
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoNABQAPu1iqU2ppaOiMAgBMB2JYgCdLwABpWBAtiWUPKi3AAD+gc7nO2rF9gvqaDA1p8Bq9yL3yyZ0ta5BRYvPDDicbg+AzlOPt10YTuSnopFY+QZJB3DfINgQAA==",
+   "alt": "Papavero rosa e bianco sfocato su un fondo di cartone",
+   "immagini": {
+    "tela": {
+     "w": 2000,
+     "h": 3000,
+     "avif": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/15/foto-15_tela_480.avif"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/15/foto-15_tela_960.avif"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/15/foto-15_tela_1600.avif"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/15/foto-15_tela_2000.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 720,
+       "file": "opere/15/foto-15_tela_480.webp"
+      },
+      {
+       "w": 960,
+       "h": 1440,
+       "file": "opere/15/foto-15_tela_960.webp"
+      },
+      {
+       "w": 1600,
+       "h": 2400,
+       "file": "opere/15/foto-15_tela_1600.webp"
+      },
+      {
+       "w": 2000,
+       "h": 3000,
+       "file": "opere/15/foto-15_tela_2000.webp"
+      }
+     ],
+     "jpg": {
+      "w": 1600,
+      "h": 2400,
+      "file": "opere/15/foto-15_tela_1600.jpg"
+     },
+     "src": "papavero.jpg",
+     "aspect_ratio": 0.6667
+    },
+    "miniatura": {
+     "w": 800,
+     "h": 1000,
+     "avif": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/15/foto-15_miniatura_400.avif"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/15/foto-15_miniatura_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 400,
+       "h": 500,
+       "file": "opere/15/foto-15_miniatura_400.webp"
+      },
+      {
+       "w": 800,
+       "h": 1000,
+       "file": "opere/15/foto-15_miniatura_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 1000,
+      "file": "opere/15/foto-15_miniatura_800.jpg"
+     }
+    },
+    "dettaglio-1": {
+     "w": 900,
+     "h": 900,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/15/foto-15_dettaglio-1_480.avif"
+      },
+      {
+       "w": 900,
+       "h": 900,
+       "file": "opere/15/foto-15_dettaglio-1_900.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/15/foto-15_dettaglio-1_480.webp"
+      },
+      {
+       "w": 900,
+       "h": 900,
+       "file": "opere/15/foto-15_dettaglio-1_900.webp"
+      }
+     ],
+     "jpg": {
+      "w": 900,
+      "h": 900,
+      "file": "opere/15/foto-15_dettaglio-1_900.jpg"
+     }
+    },
+    "dettaglio-2": {
+     "w": 800,
+     "h": 800,
+     "avif": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/15/foto-15_dettaglio-2_480.avif"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/15/foto-15_dettaglio-2_800.avif"
+      }
+     ],
+     "webp": [
+      {
+       "w": 480,
+       "h": 480,
+       "file": "opere/15/foto-15_dettaglio-2_480.webp"
+      },
+      {
+       "w": 800,
+       "h": 800,
+       "file": "opere/15/foto-15_dettaglio-2_800.webp"
+      }
+     ],
+     "jpg": {
+      "w": 800,
+      "h": 800,
+      "file": "opere/15/foto-15_dettaglio-2_800.jpg"
+     }
+    }
+   }
+  },
+  {
    "id": "51",
    "slug": "foto-51",
    "aspect_ratio": 0.6668,

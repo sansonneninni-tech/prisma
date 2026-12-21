@@ -691,6 +691,54 @@
    ]
   },
   {
+   "id": "15-20x30",
+   "titolo": "Papavero",
+   "larghezza_cm": 20,
+   "altezza_cm": 30,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "15-20x30.glb",
+   "usdz": "15-20x30.usdz",
+   "glb_kb": 104,
+   "usdz_kb": 105,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "15-30x45",
+   "titolo": "Papavero",
+   "larghezza_cm": 30,
+   "altezza_cm": 45,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "15-30x45.glb",
+   "usdz": "15-30x45.usdz",
+   "glb_kb": 104,
+   "usdz_kb": 105,
+   "texture_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "15-40x60",
+   "titolo": "Papavero",
+   "larghezza_cm": 40,
+   "altezza_cm": 60,
+   "profondita_cm": 0.4,
+   "unita": "metri",
+   "glb": "15-40x60.glb",
+   "usdz": "15-40x60.usdz",
+   "glb_kb": 293,
+   "usdz_kb": 294,
+   "texture_px": [
+    2048,
+    2048
+   ]
+  },
+  {
    "id": "51-ed-20x30",
    "titolo": "Mare su tela",
    "larghezza_cm": 20,
